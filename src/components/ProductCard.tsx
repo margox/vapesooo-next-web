@@ -2,6 +2,7 @@ import { Product } from '@/types/products'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getLocalizedPath } from '@/lib/localePath'
+import { stagbarProductUrl } from '@/lib/stagbar-links'
 
 interface ProductCardProps {
   product: Product
@@ -10,10 +11,10 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, locale }: ProductCardProps) {
   const featuredImage = product.cover ? { url: product.cover, alt: product.name } : product.images[0]
-  // Stagbar products link out to official site
+  // STAGBAR 产品：链到官网对应产品页（按语言），旧型号回落到产品目录
   const isStagbar = product.slug?.toLowerCase().startsWith('stagbar-')
   const href = isStagbar
-    ? 'https://stagbaronline.com'
+    ? stagbarProductUrl(product.slug, locale)
     : getLocalizedPath(locale, `/products/${product.slug}`)
 
   const inner = (

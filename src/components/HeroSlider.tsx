@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { FreeMode, Navigation, Pagination, Autoplay } from 'swiper/modules'
 import type { HomeProductSliderItem } from '@/types/products'
 import Image from 'next/image'
+import { stagbarCatalogUrl } from '@/lib/stagbar-links'
 
 import 'swiper/css'
 import 'swiper/css/free-mode'
@@ -33,7 +34,8 @@ const HeroSlider = ({ images }: SliderProps) => {
       }}>
       {images.map((image, index) => {
         const isStagbar = image.path.toLowerCase().includes('stagbar')
-        const href = isStagbar ? 'https://stagbaronline.com' : image.path
+        // 轮播图指向官方产品目录（而不是首页），锚文本与落地页保持一致
+        const href = isStagbar ? stagbarCatalogUrl() : image.path
         return (
         <SwiperSlide key={image.image + index}>
           <a

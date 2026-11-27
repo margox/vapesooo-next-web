@@ -8,6 +8,7 @@ import { usePathname, useParams } from 'next/navigation'
 import { Locales } from '@/locales'
 import { LocalizedLink } from '@/components/Link'
 import { getLocalizedPath } from '@/lib/localePath'
+import { stagbarProductUrl } from '@/lib/stagbar-links'
 import { useTranslation } from '@/hooks/useTranslation'
 import { Bars3Icon, XMarkIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 
@@ -134,7 +135,7 @@ export default function Header({ brands }: HeaderProps) {
                           onClick={() => setHidenMenu(brand.name)}
                           href={
                             isStagbar
-                              ? 'https://stagbaronline.com'
+                              ? stagbarProductUrl(product.slug, locale as string)
                               : getLocalizedPath(locale as string, `/products/${product.slug}`)
                           }
                           target={isStagbar ? '_blank' : undefined}
