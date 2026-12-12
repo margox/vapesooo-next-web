@@ -9658,7 +9658,7 @@
   },
   "JNR": {
     "sort": 776,
-    "enabled": true,
+    "enabled": false,
     "products": [
       {
         "category": "disposable-vape",
@@ -14886,6 +14886,234 @@
             "description": "Bubblemon Galaxy is the 4th-generation NEW Graffiti-3 Galaxy Edition urządzenie with a 30ml BIZZ kartridż (0.98% nicotine), ładowanie Type-C charging and LED effects. BIZZ and BIZZPLUS smak edycji available.",
             "keywords": "Bubblemon, Bubblemon Galaxy, disposable vape"
           }
+        }
+      }
+    ]
+  }
+,
+  "Fizzy": {
+    "sort": 998,
+    "enabled": true,
+    "homeFeaturedProducts": [
+      "fizzy-smart-150k",
+      "fizzy-max-iii-pro-120k",
+      "fizzy-x-space-100k",
+      "fizzy-prime-max-80k"
+    ],
+    "products": [
+      {
+        "name": "Fizzy Smart 150K Disposable Vape",
+        "menuTitle": "Fizzy Smart 150K",
+        "title": "Fizzy Smart 150K",
+        "puffs": 150000,
+        "slug": "fizzy-smart-150k",
+        "cover": "/images/products/fizzy/fizzy-smart-150k-cover.webp",
+        "images": [
+          {
+            "url": "/images/products/fizzy/fizzy-smart-150k-cover.webp",
+            "alt": "Fizzy Smart 150K Disposable Vape"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-smart-150k-1.webp",
+            "alt": "Fizzy Smart 150K Disposable Vape feature image 1"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-smart-150k-2.webp",
+            "alt": "Fizzy Smart 150K Disposable Vape feature image 2"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-smart-150k-3.webp",
+            "alt": "Fizzy Smart 150K Disposable Vape feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Fizzy Smart 150K is a 15-in-1 disposable with 80ml of e-liquid, a 1000mAh rechargeable battery, mesh coils, LED display and 12 flavour combinations.",
+          "fr": "Le Fizzy Smart 150K est un jetable 15-en-1 avec 80 ml d'e-liquide, une batterie rechargeable de 1000 mAh, des résistances mesh, un écran LED et 12 combinaisons de saveurs.",
+          "es": "Fizzy Smart 150K es un desechable 15 en 1 con 80 ml de e-liquid, batería recargable de 1000 mAh, coils de malla, pantalla LED y 12 combinaciones de sabores.",
+          "de": "Fizzy Smart 150K ist ein 15-in-1-Einweg-Vape mit 80 ml E-Liquid, 1000-mAh-Akku, Mesh-Coils, LED-Display und 12 Geschmackskombinationen.",
+          "it": "Fizzy Smart 150K è un monouso 15 in 1 con 80 ml di e-liquid, batteria ricaricabile da 1000 mAh, coil mesh, display LED e 12 combinazioni di gusti.",
+          "pt": "Fizzy Smart 150K é um descartável 15 em 1 com 80 ml de e-liquid, bateria recarregável de 1000 mAh, coils de malha, visor LED e 12 combinações de sabores.",
+          "ru": "Fizzy Smart 150K — одноразовое устройство 15-в-1 с 80 мл жидкости, аккумулятором 1000 мАч, mesh-испарителями, LED-экраном и 12 комбинациями вкусов.",
+          "pl": "Fizzy Smart 150K to jednorazowy vape 15 w 1 z 80 ml e-liquidu, akumulatorem 1000 mAh, mesh coil, wyświetlaczem LED i 12 kombinacjami smaków."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'>\n<p class='mb-4'>Fizzy Smart 150K is the flagship 15-in-1 model, featuring four oil tanks, four mesh coils, an 80ml e-liquid capacity and a 1000mAh battery for extended use.</p>\n<p class='mb-4 font-semibold'>Specifications:</p>\n<ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs: 150,000</li><li>15 flavours in 1</li><li>E-liquid: 80ml</li><li>Battery: 1000mAh, rechargeable</li><li>Coil: Mesh (4 mesh coils)</li><li>Display: LED screen</li><li>Charging: Type-C</li><li>Nicotine: 2% / 5%</li><li>Weight: 176g/pc</li></ul>\n<p class='mb-4 font-semibold'>Flavor combinations:</p>\n<ol class='mb-6 list-decimal pl-6 space-y-1'><li>Watermelon Ice & Red Bull & Strawberry Raspberry & Triple Melon Ice</li><li>Strawberry Ice & Kiwi Passion Fruit Guava & Peach Mango Watermelon & Grape Burst</li><li>Strawberry Kiwi Pomegranate & Red Bull & Blueberry Cranberry Cherry & Pineapple Coconut</li><li>Strawberry Kiwi & Mixed Berry & Watermelon Bubblegum & Juicy Peach</li><li>Sex On The Beach & Strawberry Banana & Blue Razz Lemonade & Raspberry Watermelon</li><li>Tropical Fruit Punch & Cherry Melon & Blueberry Ice & Strawberry Skittles</li><li>Love 66 & Strawberry Kiwi & Watermelon Blueberry & Black Ice Dragon Fruit Strawberry</li><li>Strawberry Raspberry & Pineapple Peach Passion Fruit & Fizzy Cola & Monster Mango</li><li>Black Berry Raspberry & Watermelon Cherry Ice & Strawberry Grape & Passion Fruit Orange Peach</li><li>Fizzy Cherry & Strawberry Dragon Fruit & Lemon Lime & Blueberry Coconut</li><li>Strawberry Vanilla Coke & Pink Lemonade & Watermelon Ice & Cherry Berry</li><li>Blueberry Sour Raspberry & Strawberry Watermelon & Mojito & Menthol Mint</li></ol>\n<p class='mb-4 font-semibold'>Flavor chart:</p>\n<img src='/images/products/fizzy/fizzy-smart-150k-flavors.webp' alt='Fizzy flavor chart' class='w-full h-auto rounded-lg' />\n<p class='mt-6 text-green-600 font-medium'>Available from our EU warehouse for fast delivery across Europe.</p>\n</div>"
+        },
+        "raw_seo": {
+          "description": "Fizzy Smart 150K disposable vape with 150,000 puffs, 80ml e-liquid, 1000mAh battery, 4 mesh coils, LED display and 12 flavour combinations. EU warehouse.",
+          "keywords": "Fizzy Smart 150K, Fizzy 150K, 150000 puffs vape, 15 in 1 disposable vape, EU warehouse vape"
+        }
+      },
+      {
+        "name": "Fizzy Max III Pro 120K Disposable Vape",
+        "menuTitle": "Fizzy Max III Pro 120K",
+        "title": "Fizzy Max III Pro 120K",
+        "puffs": 120000,
+        "slug": "fizzy-max-iii-pro-120k",
+        "cover": "/images/products/fizzy/fizzy-max-iii-pro-120k-cover.webp",
+        "images": [
+          {
+            "url": "/images/products/fizzy/fizzy-max-iii-pro-120k-cover.webp",
+            "alt": "Fizzy Max III Pro 120K Disposable Vape"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-max-iii-pro-120k-1.webp",
+            "alt": "Fizzy Max III Pro 120K Disposable Vape feature image 1"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-max-iii-pro-120k-2.webp",
+            "alt": "Fizzy Max III Pro 120K Disposable Vape feature image 2"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-max-iii-pro-120k-3.webp",
+            "alt": "Fizzy Max III Pro 120K Disposable Vape feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Fizzy Max III Pro 120K is a 6-in-1 disposable with 60ml of e-liquid, a 650mAh rechargeable battery, mesh coil, LED screen and 12 flavour combinations.",
+          "fr": "Le Fizzy Max III Pro 120K est un jetable 6-en-1 avec 60 ml d'e-liquide, une batterie rechargeable de 650 mAh, une résistance mesh, un écran LED et 12 combinaisons de saveurs.",
+          "es": "Fizzy Max III Pro 120K es un desechable 6 en 1 con 60 ml de e-liquid, batería recargable de 650 mAh, coil de malla, pantalla LED y 12 combinaciones de sabores.",
+          "de": "Fizzy Max III Pro 120K ist ein 6-in-1-Einweg-Vape mit 60 ml E-Liquid, 650-mAh-Akku, Mesh-Coil, LED-Display und 12 Geschmackskombinationen.",
+          "it": "Fizzy Max III Pro 120K è un monouso 6 in 1 con 60 ml di e-liquid, batteria ricaricabile da 650 mAh, coil mesh, display LED e 12 combinazioni di gusti.",
+          "pt": "Fizzy Max III Pro 120K é um descartável 6 em 1 com 60 ml de e-liquid, bateria recarregável de 650 mAh, coil de malha, visor LED e 12 combinações de sabores.",
+          "ru": "Fizzy Max III Pro 120K — одноразовое устройство 6-в-1 с 60 мл жидкости, аккумулятором 650 мАч, mesh-испарителем, LED-экраном и 12 комбинациями вкусов.",
+          "pl": "Fizzy Max III Pro 120K to jednorazowy vape 6 w 1 z 60 ml e-liquidu, akumulatorem 650 mAh, mesh coil, ekranem LED i 12 kombinacjami smaków."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'>\n<p class='mb-4'>Fizzy Max III Pro 120K combines six flavours in one device with three oil tanks, a mesh coil, LED screen and Type-C charging, giving users 12 flavour combinations to choose from.</p>\n<p class='mb-4 font-semibold'>Specifications:</p>\n<ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs: 120,000</li><li>6 flavours in 1</li><li>E-liquid: 60ml</li><li>Battery: 650mAh, rechargeable</li><li>Coil: Mesh</li><li>Display: LED screen</li><li>Charging: Type-C</li><li>Nicotine: 2% / 5%</li><li>Weight: 160g/pc</li><li>Size: 42.8 × 42.2 × 125mm</li></ul>\n<p class='mb-4 font-semibold'>Flavor combinations:</p>\n<ol class='mb-6 list-decimal pl-6 space-y-1'><li>Strawberry Watermelon & Lemon Lime & Blueberry Coconut</li><li>Blueberry Ice & Fizzy Cherry & Raspberry Lemon</li><li>Watermelon Ice & Strawberry Vanilla Coke & Mixed Berry</li><li>Strawberry Dragon Fruit & Red Bull & Raspberry Watermelon</li><li>Strawberry Raspberry & Mango Peach & Blueberry Watermelon</li><li>Sex On The Beach & Strawberry Grape & Black Berry Raspberry</li><li>Blueberry Raspberry & Triple Melon & Strawberry Ice</li><li>Mixed Berry & Kiwi Passion Fruit Guava & Strawberry Watermelon</li><li>Strawberry Kiwi & Blueberry Ice & Watermelon Ice</li><li>Coco Loco & Strawberry Kiwi & Ice Mint</li><li>Love 66 & Red Bull Watermelon & Strawberry Raspberry</li><li>Strawberry Ice & Fizzy Cola & Watermelon Bubble Gum</li></ol>\n<p class='mb-4 font-semibold'>Flavor chart:</p>\n<img src='/images/products/fizzy/fizzy-max-iii-pro-120k-flavors.webp' alt='Fizzy flavor chart' class='w-full h-auto rounded-lg' />\n<p class='mt-6 text-green-600 font-medium'>Available from our EU warehouse for fast delivery across Europe.</p>\n</div>"
+        },
+        "raw_seo": {
+          "description": "Fizzy Max III Pro 120K disposable vape with 120,000 puffs, 60ml e-liquid, 650mAh battery, 6-in-1 flavour switching, LED screen and 12 combinations. EU warehouse.",
+          "keywords": "Fizzy Max III Pro 120K, Fizzy 120K, 120000 puffs vape, 6 in 1 disposable vape, EU warehouse vape"
+        }
+      },
+      {
+        "name": "Fizzy X-Space 100K Disposable Vape",
+        "menuTitle": "Fizzy X-Space 100K",
+        "title": "Fizzy X-Space 100K",
+        "puffs": 100000,
+        "slug": "fizzy-x-space-100k",
+        "cover": "/images/products/fizzy/fizzy-x-space-100k-cover.webp",
+        "images": [
+          {
+            "url": "/images/products/fizzy/fizzy-x-space-100k-cover.webp",
+            "alt": "Fizzy X-Space 100K Disposable Vape"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-x-space-100k-1.webp",
+            "alt": "Fizzy X-Space 100K Disposable Vape feature image 1"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-x-space-100k-2.webp",
+            "alt": "Fizzy X-Space 100K Disposable Vape feature image 2"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-x-space-100k-3.webp",
+            "alt": "Fizzy X-Space 100K Disposable Vape feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Fizzy X-Space 100K delivers up to 100,000 puffs with a 650mAh rechargeable battery, mesh coil, adjustable airflow, LED screen and 20 flavours.",
+          "fr": "Le Fizzy X-Space 100K offre jusqu'à 100 000 bouffées avec une batterie rechargeable de 650 mAh, une résistance mesh, un débit d'air réglable, un écran LED et 20 saveurs.",
+          "es": "Fizzy X-Space 100K ofrece hasta 100.000 caladas con batería recargable de 650 mAh, coil de malla, flujo de aire ajustable, pantalla LED y 20 sabores.",
+          "de": "Fizzy X-Space 100K bietet bis zu 100.000 Züge mit 650-mAh-Akku, Mesh-Coil, verstellbarem Luftstrom, LED-Display und 20 Sorten.",
+          "it": "Fizzy X-Space 100K offre fino a 100.000 puff con batteria ricaricabile da 650 mAh, coil mesh, flusso d'aria regolabile, display LED e 20 gusti.",
+          "pt": "Fizzy X-Space 100K oferece até 100.000 tragadas com bateria recarregável de 650 mAh, coil de malha, fluxo de ar ajustável, ecrã LED e 20 sabores.",
+          "ru": "Fizzy X-Space 100K обеспечивает до 100 000 затяжек, аккумулятор 650 мАч, mesh-испаритель, регулируемый обдув, LED-экран и 20 вкусов.",
+          "pl": "Fizzy X-Space 100K oferuje do 100 000 zaciągnięć, akumulator 650 mAh, mesh coil, regulowany przepływ powietrza, ekran LED i 20 smaków."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'>\n<p class='mb-4'>Fizzy X-Space 100K pairs a high-capacity mesh coil system with a 650mAh rechargeable battery and a clear LED screen, delivering consistent flavour across 20 options.</p>\n<p class='mb-4 font-semibold'>Specifications:</p>\n<ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs: 100,000</li><li>Battery: 650mAh, rechargeable</li><li>Coil: Mesh</li><li>Airflow: Adjustable</li><li>Display: LED screen</li><li>Charging: Type-C</li><li>Nicotine: 2% / 5%</li><li>Weight: 130g/pc</li><li>20 flavours</li></ul>\n<p class='mb-4 font-semibold'>Flavors:</p>\n<ul class='mb-6 list-disc pl-6 space-y-1'><li>Watermelon Ice</li><li>Blueberry Cranberry Cherry</li><li>Triple Melon</li><li>Juicy Peach</li><li>Strawberry Kiwi</li><li>Kiwi Passion Fruit Guava</li><li>Strawberry Watermelon</li><li>Strawberry Ice</li><li>Blueberry Coconut</li><li>Strawberry Banana</li><li>Love 66</li><li>Black Ice Dragon Fruit Strawberry</li><li>Grape Burst</li><li>Blueberry Sour Raspberry</li><li>Red Bull</li><li>Monster Mango</li><li>Fizzy Cola</li><li>Mojito</li><li>Raspberry Strawberry Cherry Ice</li><li>Sex On The Beach</li></ul>\n<p class='mb-4 font-semibold'>Flavor chart:</p>\n<img src='/images/products/fizzy/fizzy-x-space-100k-flavors.webp' alt='Fizzy flavor chart' class='w-full h-auto rounded-lg' />\n<p class='mt-6 text-green-600 font-medium'>Available from our EU warehouse for fast delivery across Europe.</p>\n</div>"
+        },
+        "raw_seo": {
+          "description": "Fizzy X-Space 100K disposable vape with 100,000 puffs, 650mAh battery, mesh coil, adjustable airflow, LED screen and 20 flavours. EU warehouse.",
+          "keywords": "Fizzy X-Space 100K, Fizzy 100K, 100000 puffs vape, mesh coil disposable vape, EU warehouse vape"
+        }
+      },
+      {
+        "name": "Fizzy Prime Max 80K Disposable Vape",
+        "menuTitle": "Fizzy Prime Max 80K",
+        "title": "Fizzy Prime Max 80K",
+        "puffs": 80000,
+        "slug": "fizzy-prime-max-80k",
+        "cover": "/images/products/fizzy/fizzy-prime-max-80k-cover.webp",
+        "images": [
+          {
+            "url": "/images/products/fizzy/fizzy-prime-max-80k-cover.webp",
+            "alt": "Fizzy Prime Max 80K Disposable Vape"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-prime-max-80k-1.webp",
+            "alt": "Fizzy Prime Max 80K Disposable Vape feature image 1"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-prime-max-80k-2.webp",
+            "alt": "Fizzy Prime Max 80K Disposable Vape feature image 2"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-prime-max-80k-3.webp",
+            "alt": "Fizzy Prime Max 80K Disposable Vape feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Fizzy Prime Max 80K offers up to 80,000 puffs with a 650mAh rechargeable battery, mesh coil, adjustable airflow, LED display and 20 flavours.",
+          "fr": "Le Fizzy Prime Max 80K offre jusqu'à 80 000 bouffées avec une batterie rechargeable de 650 mAh, une résistance mesh, un débit d'air réglable, un écran LED et 20 saveurs.",
+          "es": "Fizzy Prime Max 80K ofrece hasta 80.000 caladas con batería recargable de 650 mAh, coil de malla, flujo de aire ajustable, pantalla LED y 20 sabores.",
+          "de": "Fizzy Prime Max 80K bietet bis zu 80.000 Züge mit 650-mAh-Akku, Mesh-Coil, verstellbarem Luftstrom, LED-Display und 20 Sorten.",
+          "it": "Fizzy Prime Max 80K offre fino a 80.000 puff con batteria ricaricabile da 650 mAh, coil mesh, flusso d'aria regolabile, display LED e 20 gusti.",
+          "pt": "Fizzy Prime Max 80K oferece até 80.000 tragadas com bateria recarregável de 650 mAh, coil de malha, fluxo de ar ajustável, visor LED e 20 sabores.",
+          "ru": "Fizzy Prime Max 80K обеспечивает до 80 000 затяжек, аккумулятор 650 мАч, mesh-испаритель, регулируемый обдув, LED-дисплей и 20 вкусов.",
+          "pl": "Fizzy Prime Max 80K oferuje do 80 000 zaciągnięć, akumulator 650 mAh, mesh coil, regulowany przepływ powietrza, wyświetlacz LED i 20 smaków."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'>\n<p class='mb-4'>Fizzy Prime Max 80K is built for long-lasting performance, combining a 650mAh rechargeable battery, mesh coil and adjustable airflow with a clear LED display.</p>\n<p class='mb-4 font-semibold'>Specifications:</p>\n<ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs: 80,000</li><li>Battery: 650mAh, rechargeable</li><li>Coil: Mesh</li><li>Airflow: Adjustable</li><li>Display: LED screen</li><li>Charging: Type-C</li><li>Nicotine: 2% / 5%</li><li>Weight: 120g/pc</li><li>20 flavours</li></ul>\n<p class='mb-4 font-semibold'>Flavors:</p>\n<ul class='mb-6 list-disc pl-6 space-y-1'><li>Watermelon Ice</li><li>Strawberry Ice</li><li>Triple Melon</li><li>Love 66</li><li>Strawberry Kiwi</li><li>Sex On The Beach</li><li>Strawberry Banana</li><li>Coco Loco</li><li>Raspberry Watermelon</li><li>Mixed Berry</li><li>Peach Mango Pineapple</li><li>Cola Ice</li><li>Blueberry Raspberry Ice</li><li>Black Berry Raspberry</li><li>Kiwi Passion Fruit Guava</li><li>Red Bull</li><li>Strawberry Dragon Fruit</li><li>Fizzy Cherry</li><li>Cool Mint</li><li>Lemon Lime</li></ul>\n<p class='mb-4 font-semibold'>Flavor chart:</p>\n<img src='/images/products/fizzy/fizzy-prime-max-80k-flavors.webp' alt='Fizzy flavor chart' class='w-full h-auto rounded-lg' />\n<p class='mt-6 text-green-600 font-medium'>Available from our EU warehouse for fast delivery across Europe.</p>\n</div>"
+        },
+        "raw_seo": {
+          "description": "Fizzy Prime Max 80K disposable vape with 80,000 puffs, 650mAh battery, mesh coil, adjustable airflow, LED display and 20 flavours. EU warehouse.",
+          "keywords": "Fizzy Prime Max 80K, Fizzy 80K, 80000 puffs vape, mesh coil disposable vape, EU warehouse vape"
+        }
+      },
+      {
+        "name": "Fizzy Twins 50K Disposable Vape",
+        "menuTitle": "Fizzy Twins 50K",
+        "title": "Fizzy Twins 50K",
+        "puffs": 50000,
+        "slug": "fizzy-twins-50k",
+        "cover": "/images/products/fizzy/fizzy-twins-50k-cover.webp",
+        "images": [
+          {
+            "url": "/images/products/fizzy/fizzy-twins-50k-cover.webp",
+            "alt": "Fizzy Twins 50K Disposable Vape"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-twins-50k-1.webp",
+            "alt": "Fizzy Twins 50K Disposable Vape feature image 1"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-twins-50k-2.webp",
+            "alt": "Fizzy Twins 50K Disposable Vape feature image 2"
+          },
+          {
+            "url": "/images/products/fizzy/fizzy-twins-50k-3.webp",
+            "alt": "Fizzy Twins 50K Disposable Vape feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Fizzy Twins 50K is a 2-in-1 disposable with dual tanks, 50ml of e-liquid, an 850mAh rechargeable battery, dual power modes and 15 two-flavour combinations.",
+          "fr": "Le Fizzy Twins 50K est un jetable 2-en-1 avec double réservoir, 50 ml d'e-liquide, batterie rechargeable 850 mAh, deux modes de puissance et 15 combinaisons de deux saveurs.",
+          "es": "Fizzy Twins 50K es un desechable 2 en 1 con doble tanque, 50 ml de e-liquid, batería recargable de 850 mAh, dos modos de potencia y 15 combinaciones de dos sabores.",
+          "de": "Fizzy Twins 50K ist ein 2-in-1-Einweg-Vape mit Doppeltank, 50 ml E-Liquid, 850-mAh-Akku, zwei Leistungsmodi und 15 Kombinationen aus zwei Sorten.",
+          "it": "Fizzy Twins 50K è un monouso 2 in 1 con doppio serbatoio, 50 ml di e-liquid, batteria ricaricabile da 850 mAh, due modalità di potenza e 15 combinazioni di due gusti.",
+          "pt": "Fizzy Twins 50K é um descartável 2 em 1 com tanque duplo, 50 ml de e-liquid, bateria recarregável de 850 mAh, dois modos de potência e 15 combinações de dois sabores.",
+          "ru": "Fizzy Twins 50K — одноразовое устройство 2-в-1 с двойным резервуаром, 50 мл жидкости, аккумулятором 850 мАч, двумя режимами мощности и 15 комбинациями из двух вкусов.",
+          "pl": "Fizzy Twins 50K to jednorazowy vape 2 w 1 z podwójnym zbiornikiem, 50 ml e-liquidu, akumulatorem 850 mAh, dwoma trybami mocy i 15 kombinacjami dwóch smaków."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'>\n<p class='mb-4'>Fizzy Twins 50K packs two flavour tanks into one compact device. Rotate to switch flavours, choose between two power modes and fine-tune the airflow for a smooth, full-flavoured vape.</p>\n<p class='mb-4 font-semibold'>Specifications:</p>\n<ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs: 50,000</li><li>2 flavours in 1, dual tank</li><li>E-liquid: 50ml</li><li>Battery: 850mAh, rechargeable</li><li>Coil: Mesh</li><li>Modes: 2 power modes</li><li>Airflow: 2 adjustable settings</li><li>Display: LED screen</li><li>Charging: Type-C</li><li>Nicotine: 2% / 5%</li><li>Weight: 150g/pc</li><li>Size: 65 × 30 × 135mm</li></ul>\n<p class='mb-4 font-semibold'>Flavor pairs:</p>\n<ol class='mb-6 list-decimal pl-6 space-y-1'><li>Watermelon Ice & Strawberry Kiwi</li><li>Strawberry Kiwi Pomegranate & Red Bull</li><li>Blueberry Coconut & Grape Ice</li><li>Blue Razz Lemonade & Triple Melon</li><li>Strawberry Watermelon & Blueberry Ice</li><li>Peach Mango Watermelon & Strawberry Banana</li><li>Raspberry Watermelon & Kiwi Passion Fruit Guava</li><li>Pineapple Peach Passion Fruit & Blueberry Raspberry</li><li>Watermelon Ice & Lemon Lime</li><li>Mixed Berry & Peach Ice</li><li>Strawberry Ice & Fizzy Cherry</li><li>Raspberry Lemonade & Strawberry Ice</li><li>Red Bull Strawberry & Watermelon Bubble Gum</li><li>Love 66 & Strawberry Raspberry Candy</li><li>Fizzy Cola & Watermelon Ice</li></ol>\n<p class='mb-4 font-semibold'>Flavor chart:</p>\n<img src='/images/products/fizzy/fizzy-twins-50k-flavors.webp' alt='Fizzy flavor chart' class='w-full h-auto rounded-lg' />\n<p class='mt-6 text-green-600 font-medium'>Available from our EU warehouse for fast delivery across Europe.</p>\n</div>"
+        },
+        "raw_seo": {
+          "description": "Fizzy Twins 50K disposable vape with 50,000 puffs, dual tank, 2 flavours in 1, 850mAh battery, LED screen and 15 flavour pairs. EU warehouse.",
+          "keywords": "Fizzy Twins 50K, Fizzy 50K, 50000 puffs vape, dual tank disposable vape, 2 in 1 vape, EU warehouse vape"
         }
       }
     ]

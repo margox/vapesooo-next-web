@@ -16,7 +16,7 @@ export const brandNames = Object.keys(products).filter((brand) => products[brand
 
 export const brands = brandNames.map((brand) => products[brand])
 
-const featuredBrandOrder = ['stagbar', 'jnr', 'hifancy', 'eonys', 'airmez', 'vapsolo']
+const featuredBrandOrder = ['stagbar', 'hifancy', 'fizzy', 'eonys', 'airmez', 'vapsolo']
 
 export const sortBrandsForDisplay = (a: string, b: string) => {
   const aPriority = featuredBrandOrder.indexOf(a.toLowerCase())
@@ -58,7 +58,9 @@ export const getVisibleBrandNames = (lang: string | undefined) => {
 }
 
 export const getVisibleProducts = (lang: string | undefined) => {
-  return getVisibleBrandNames(lang).flatMap((brand) => products[brand].products)
+  return getVisibleBrandNames(lang)
+    .sort(sortBrandsForDisplay)
+    .flatMap((brand) => products[brand].products)
 }
 
 export const getVisibleProductsMap = (lang: string | undefined) => {
