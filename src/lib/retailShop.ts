@@ -1,11 +1,11 @@
 /**
  * Link from vapesooo brand pages to the dedicated Poland retail shop (24vape).
  *
- * The Buy Now button stays hidden until NEXT_PUBLIC_24VAPE_URL is configured
- * at build time (for example https://24vapeonline.com). Only the three
- * HIFANCY models sold in the retail shop are mapped below.
+ * The Buy Now button is shown for products sold in the retail shop and points
+ * to the matching 24vapeonline.com product detail page. The env var is optional
+ * and can override the default retail shop URL.
  */
-const RETAIL_SHOP_BASE_URL = (process.env.NEXT_PUBLIC_24VAPE_URL || '')
+const RETAIL_SHOP_BASE_URL = (process.env.NEXT_PUBLIC_24VAPE_URL || 'https://24vapeonline.com')
   .trim()
   .replace(/\/+$/, '')
 
@@ -13,6 +13,7 @@ const RETAIL_SHOP_PRODUCT_SLUGS: Record<string, string> = {
   'hifancy-dream-45000': 'hifancy-dream-45000',
   'hifancy-space-50000': 'hifancy-space-50000',
   'hifancy-super-70000': 'hifancy-super-70000',
+  'merry-mi-blade-30000': 'merry-mi-blade-30000',
 }
 
 export function getRetailShopProductUrl(productSlug: string, locale: string): string | null {

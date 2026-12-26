@@ -3060,6 +3060,62 @@
       }
     ]
   },
+  "MerryMi": {
+    "sort": 778,
+    "enabled": true,
+    "products": [
+      {
+        "name": "Merry Mi Blade 30000",
+        "title": "Merry Mi Blade 30000",
+        "menuTitle": "Merry Mi Blade 30000",
+        "slug": "merry-mi-blade-30000",
+        "puffs": 30000,
+        "cover": "/images/products/merry-mi/merry-mi-blade-30000-1.webp",
+        "images": [
+          {
+            "url": "/images/products/merry-mi/merry-mi-blade-30000-1.webp",
+            "alt": "Merry Mi Blade 30000"
+          },
+          {
+            "url": "/images/products/merry-mi/merry-mi-blade-30000-2.webp",
+            "alt": "Merry Mi Blade 30000 feature image 1"
+          },
+          {
+            "url": "/images/products/merry-mi/merry-mi-blade-30000-3.webp",
+            "alt": "Merry Mi Blade 30000 feature image 2"
+          },
+          {
+            "url": "/images/products/merry-mi/merry-mi-blade-30000-4.webp",
+            "alt": "Merry Mi Blade 30000 feature image 3"
+          }
+        ],
+        "excerpt": {
+          "en": "Merry Mi Blade 30000 is a high-capacity disposable vape with 30,000 puffs, 26 ml of e-liquid, a 920 mAh USB-C battery, Dual Mesh coil, 9 power levels (10–26 W) and 46 flavours.",
+          "fr": "Le Merry Mi Blade 30000 est un jetable haute capacité avec 30 000 puffs, 26 ml de e-liquide, batterie 920 mAh USB-C, coil Dual Mesh, 9 niveaux de puissance (10–26 W) et 46 saveurs.",
+          "es": "Merry Mi Blade 30000 es un desechable de alta capacidad con 30.000 puffs, 26 ml de e-liquid, batería de 920 mAh USB-C, coil Dual Mesh, 9 niveles de potencia (10–26 W) y 46 sabores.",
+          "de": "Die Merry Mi Blade 30000 ist ein leistungsstarker Einweg-Vape mit 30.000 Puffs, 26 ml E-Liquid, 920-mAh-USB-C-Akku, Dual-Mesh-Coil, 9 Leistungsstufen (10–26 W) und 46 Sorten.",
+          "it": "Merry Mi Blade 30000 è un monouso ad alta capacità con 30.000 puffs, 26 ml di e-liquid, batteria da 920 mAh USB-C, coil Dual Mesh, 9 livelli di potenza (10–26 W) e 46 gusti.",
+          "pt": "Merry Mi Blade 30000 é um descartável de alta capacidade com 30.000 puffs, 26 ml de e-liquid, bateria de 920 mAh USB-C, coil Dual Mesh, 9 níveis de potência (10–26 W) e 46 sabores.",
+          "ru": "Merry Mi Blade 30000 — мощное одноразовое устройство на 30 000 затяжек с 26 мл жидкости, аккумулятором 920 мАч (USB-C), испарителем Dual Mesh, 9 уровнями мощности (10–26 Вт) и 46 вкусами.",
+          "pl": "Merry Mi Blade 30000 to wydajny jednorazowy e-papieros z 30 000 zaciągnięć, 26 ml liquidu, baterią 920 mAh USB-C, coil Dual Mesh, 9 poziomami mocy (10–26 W) i 46 smakami."
+        },
+        "content": {
+          "en": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 delivers up to 30,000 puffs with 26 ml of e-liquid, a 920 mAh USB-C rechargeable battery and Dual Mesh (V-Pro) coil technology. Adjust between 9 power levels from 10 W to 26 W and choose MTL, RDL or DTL airflow. The built-in LED display shows battery level, e-liquid level and current wattage.</p><p class='mb-4 font-semibold'>Specifications:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Available now at 24vapeonline.com with delivery across Poland.</p></div>",
+          "fr": "<div class='text-gray-800 font-sans'><p class='mb-4'>Le Merry Mi Blade 30000 offre jusqu’à 30 000 puffs avec 26 ml de e-liquide, une batterie rechargeable de 920 mAh USB-C et la technologie Dual Mesh (V-Pro). Choisissez parmi 9 niveaux de puissance de 10 W à 26 W et un tirage MTL, RDL ou DTL. L’écran LED affiche le niveau de batterie, le niveau de liquide et la puissance actuelle.</p><p class='mb-4 font-semibold'>Caractéristiques :</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Disponible sur 24vapeonline.com avec livraison en Pologne.</p></div>",
+          "es": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 ofrece hasta 30.000 puffs con 26 ml de e-liquid, batería recargable de 920 mAh USB-C y tecnología Dual Mesh (V-Pro). Ajusta entre 9 niveles de potencia de 10 W a 26 W y elige calada MTL, RDL o DTL. La pantalla LED muestra el nivel de batería, el nivel de líquido y la potencia actual.</p><p class='mb-4 font-semibold'>Especificaciones:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Disponible en 24vapeonline.com con envío a Polonia.</p></div>",
+          "de": "<div class='text-gray-800 font-sans'><p class='mb-4'>Die Merry Mi Blade 30000 liefert bis zu 30.000 Puffs mit 26 ml E-Liquid, einem 920-mAh-USB-C-Akku und Dual-Mesh-Technologie (V-Pro). Wähle zwischen 9 Leistungsstufen von 10 W bis 26 W und MTL-, RDL- oder DTL-Zug. Das LED-Display zeigt Akkustand, Liquidstand und aktuelle Leistung.</p><p class='mb-4 font-semibold'>Technische Daten:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Jetzt auf 24vapeonline.com mit Lieferung innerhalb Polens erhältlich.</p></div>",
+          "it": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 offre fino a 30.000 puffs con 26 ml di e-liquid, batteria ricaricabile da 920 mAh USB-C e tecnologia Dual Mesh (V-Pro). Regola tra 9 livelli di potenza da 10 W a 26 W e scegli MTL, RDL o DTL. Il display LED mostra livello batteria, liquido e potenza attuale.</p><p class='mb-4 font-semibold'>Specifiche:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Disponibile su 24vapeonline.com con consegna in Polonia.</p></div>",
+          "pt": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 oferece até 30.000 puffs com 26 ml de e-liquid, bateria recarregável de 920 mAh USB-C e tecnologia Dual Mesh (V-Pro). Ajuste entre 9 níveis de potência de 10 W a 26 W e escolha MTL, RDL ou DTL. O visor LED mostra o nível da bateria, do líquido e a potência atual.</p><p class='mb-4 font-semibold'>Especificações:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Disponível em 24vapeonline.com com entrega na Polónia.</p></div>",
+          "ru": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 обеспечивает до 30 000 затяжек с 26 мл жидкости, аккумулятором 920 мАч с USB-C и технологией Dual Mesh (V-Pro). Доступны 9 уровней мощности от 10 до 26 Вт и затяжка MTL, RDL или DTL. LED-дисплей показывает заряд аккумулятора, уровень жидкости и текущую мощность.</p><p class='mb-4 font-semibold'>Характеристики:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Доступно на 24vapeonline.com с доставкой по Польше.</p></div>",
+          "pl": "<div class='text-gray-800 font-sans'><p class='mb-4'>Merry Mi Blade 30000 zapewnia do 30 000 zaciągnięć, 26 ml liquidu, baterię 920 mAh z ładowaniem USB-C oraz technologię Dual Mesh (V-Pro). Wybierz jeden z 9 poziomów mocy (10–26 W) i tryb MTL, RDL lub DTL. Wyświetlacz LED pokazuje poziom baterii, liquidu i aktualną moc.</p><p class='mb-4 font-semibold'>Specyfikacja:</p><ul class='mb-4 list-disc pl-6 space-y-1'><li>Puffs / Zaciągnięcia: 30,000</li><li>E-liquid / Liquid: 26 ml</li><li>Nicotine / Nikotyna: 5% (50 mg/ml)</li><li>Battery / Bateria: 920 mAh, USB-C</li><li>Coil / Coil: Dual Mesh (V-Pro)</li><li>Power levels / Poziomy mocy: 9 levels, 10–26 W</li><li>Airflow / Przepływ powietrza: MTL / RDL / DTL</li><li>Display / Wyświetlacz: LED</li><li>Flavours / Smaki: 46</li></ul><p>Dostępny na 24vapeonline.com z dostawą na terenie Polski.</p></div>"
+        },
+        "raw_seo": {
+          "description": "Merry Mi Blade 30000 disposable vape with 30,000 puffs, 26 ml e-liquid, 920 mAh USB-C battery, Dual Mesh coil, 9 power levels and 46 flavours.",
+          "keywords": "Merry Mi Blade 30000, Merry Mi 30000 puffs, disposable vape, 30000 puffs vape, Dual Mesh vape"
+        }
+      }
+    ]
+  },
   "ZOOY": {
     "sort": 667,
     "enabled": true,
@@ -14889,8 +14945,7 @@
         }
       }
     ]
-  }
-,
+  },
   "Fizzy": {
     "sort": 998,
     "enabled": true,
