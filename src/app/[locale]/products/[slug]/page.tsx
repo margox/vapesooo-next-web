@@ -3,6 +3,7 @@ import { LocalizedLink } from '@/components/Link'
 import ProductCard from '@/components/ProductCard'
 import { products as productsData, productsMap } from '@/data/index'
 import ProductAskButton from '@/components/ProductAskButton'
+import ProductBuyNowButton from '@/components/ProductBuyNowButton'
 import JnrPriceCalculator from '@/components/JnrPriceCalculator'
 import ShippingInfoCard from '@/components/ShippingInfoCard'
 import { Locales, t } from '@/locales'
@@ -202,7 +203,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           ) : (
             <>
               <ShippingInfoCard />
-              <ProductAskButton productTitle={product.title || product.name} locale={locale as Locales} />
+              <div className="mb-8 flex flex-wrap items-center gap-3">
+                <ProductAskButton productTitle={product.title || product.name} locale={locale as Locales} />
+                <ProductBuyNowButton productSlug={slug} locale={locale as Locales} />
+              </div>
             </>
           )}
         </div>
