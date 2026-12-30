@@ -47,10 +47,10 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
                 />
               )}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 px-3 text-center transition-colors duration-300 group-hover:bg-black/40">
-                <span className="text-base font-bold uppercase tracking-wide text-white drop-shadow sm:text-lg">
+                <span className="max-w-full break-words text-2xl font-extrabold uppercase leading-tight tracking-wide text-lime-400 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] sm:text-3xl">
                   {brand}
                 </span>
-                <span className="text-xs text-white/80 sm:text-sm">
+                <span className="text-sm text-white/85 sm:text-base">
                   {total} {productsLabel}
                 </span>
               </div>
