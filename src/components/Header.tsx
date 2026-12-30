@@ -10,7 +10,8 @@ import { LocalizedLink } from '@/components/Link'
 import { getLocalizedPath } from '@/lib/localePath'
 import { stagbarProductUrl } from '@/lib/stagbar-links'
 import { useTranslation } from '@/hooks/useTranslation'
-import { Bars3Icon, XMarkIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
+import { Bars3Icon, XMarkIcon, ChevronUpIcon, ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import SearchModal from '@/components/SearchModal'
 
 const LOCALE_FLAGS = {
   [Locales.EN]: '🇬🇧',
@@ -58,6 +59,7 @@ export default function Header({ brands }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileLanguageMenuOpen, setMobileLanguageMenuOpen] = useState(false)
   const [mobileBrandsMenuOpen, setMobileBrandsMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
 
   const isStore = currentRoute === '/products'
   const isAbout = currentRoute.startsWith('/about')
@@ -191,7 +193,17 @@ export default function Header({ brands }: HeaderProps) {
           </LocalizedLink>
         </nav>
 
-        <div className="absolute top-0 right-4 z-10 flex items-center space-x-2 md:space-x-4">
+        <div className="absolute top-0 right-4 z-10 flex items-center space-x-1 md:space-x-4">
+          {/* Search */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={t('common.search')}
+            title={t('common.search')}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-800 hover:text-lime-600 focus:outline-none md:h-9 md:w-9">
+            <MagnifyingGlassIcon className="h-5 w-5 md:h-6 md:w-6" />
+          </button>
+
           {/* Language Selector - Desktop */}
           <div className="relative hidden md:block group">
             <span className="flex items-center justify-center text-base font-medium uppercase text-slate-800 hover:text-lime-600 cursor-pointer relative h-16 ">
@@ -357,6 +369,8 @@ export default function Header({ brands }: HeaderProps) {
           ))}
         </div>
       </div>
+
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   )
 }

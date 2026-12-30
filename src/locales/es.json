@@ -20,7 +20,15 @@
     "productNotFoundDesc": "El producto que buscas no existe.",
     "brandNotFoundDesc": "La marca que buscas no existe.",
     "allProducts": "Todos los productos",
-    "brandProducts": "Productos de {{brand}}"
+    "brandProducts": "Productos de {{brand}}",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar marcas, modelos o noticias...",
+    "searchHint": "Escribe para buscar marcas, modelos o noticias",
+    "searchBrands": "Marcas",
+    "searchProducts": "Productos",
+    "searchNews": "Noticias",
+    "searchNoResults": "No se encontraron resultados",
+    "searching": "Buscando..."
   },
   "hero": {
     "title": "Productos Premium de Vapeo"

@@ -20,7 +20,15 @@
     "productNotFoundDesc": "Szukany produkt nie istnieje.",
     "brandNotFoundDesc": "Szukana marka nie istnieje.",
     "allProducts": "Wszystkie produkty",
-    "brandProducts": "Produkty {{brand}}"
+    "brandProducts": "Produkty {{brand}}",
+    "search": "Szukaj",
+    "searchPlaceholder": "Szukaj marek, modeli lub aktualności...",
+    "searchHint": "Wpisz, aby szukać marek, modeli lub aktualności",
+    "searchBrands": "Marki",
+    "searchProducts": "Produkty",
+    "searchNews": "Aktualności",
+    "searchNoResults": "Nie znaleziono wyników",
+    "searching": "Wyszukiwanie..."
   },
   "hero": {
     "title": "Premium produkty do vapowania"

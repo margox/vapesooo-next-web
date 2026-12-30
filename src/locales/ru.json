@@ -20,7 +20,15 @@
     "productNotFoundDesc": "Продукт, который вы ищете, не существует.",
     "brandNotFoundDesc": "Бренд, который вы ищете, не существует.",
     "allProducts": "Все продукты",
-    "brandProducts": "Продукты {{brand}}"
+    "brandProducts": "Продукты {{brand}}",
+    "search": "Поиск",
+    "searchPlaceholder": "Поиск брендов, моделей или новостей...",
+    "searchHint": "Введите для поиска брендов, моделей или новостей",
+    "searchBrands": "Бренды",
+    "searchProducts": "Продукты",
+    "searchNews": "Новости",
+    "searchNoResults": "Ничего не найдено",
+    "searching": "Поиск..."
   },
   "hero": {
     "title": "Премиум Вейп Продукты"
