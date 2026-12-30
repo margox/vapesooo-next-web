@@ -242,38 +242,26 @@ export default function PricingVault() {
   return (
     <div className="container mx-auto max-w-5xl px-4 py-10">
       <style>{VAULT_CSS}</style>
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Vapesooo Pricing Vault</h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">机密 · 内部报价话术手册（加密）— 输入口令在浏览器本地解密，口令不会上传。</p>
-        </div>
-      </div>
 
       {!unlocked ? (
-        <form onSubmit={unlock} className="mx-auto max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-900">
-          <label htmlFor="pv-pass" className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
-            访问口令 / Passphrase
-          </label>
+        <form onSubmit={unlock} className="mx-auto flex max-w-xs flex-col gap-2 pt-16">
           <input
             id="pv-pass"
             type="password"
             autoComplete="off"
+            aria-label="password"
             value={pass}
             onChange={(e) => setPass(e.target.value)}
-            placeholder="输入口令"
-            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+            className="w-full rounded border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-gray-400 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
           />
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-xs text-red-500">{error}</p>}
           <button
             type="submit"
             disabled={busy || !pass.trim()}
-            className="mt-4 w-full rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            className="w-full rounded border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
           >
-            {busy ? '解密中…' : '解锁 / Unlock'}
+            {busy ? '…' : '→'}
           </button>
-          <p className="mt-4 text-xs text-gray-500">
-            在任意电脑或手机上打开本页输入同一口令即可查看；也可在电脑上运行 <code>pricing\open-handbook.cmd</code> 查看 Word 版。
-          </p>
         </form>
       ) : (
         <div>

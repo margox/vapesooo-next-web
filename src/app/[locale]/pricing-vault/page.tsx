@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import PricingVault from './PricingVault'
 
 export const metadata: Metadata = {
-  title: 'Pricing Vault',
-  description: 'Vapesooo internal pricing vault',
+  title: 'Vapesooo',
+  description: 'Vapesooo',
   robots: { index: false, follow: false, nocache: true },
 }
 
