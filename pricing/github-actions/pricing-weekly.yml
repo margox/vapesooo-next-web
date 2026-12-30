@@ -2,8 +2,8 @@ name: Pricing Weekly Scan
 
 # Scans the supplier online price sheet every Monday 09:00 (Asia/Shanghai) and, when prices,
 # warehouse availability (China / EU) or supplier notes changed, regenerates the encrypted
-# sales-script handbook and commits it to the repo. No secrets required: the job only holds
-# the public key, so it can encrypt but never read the plaintext handbook or supplier costs.
+# sales-script handbook, commits it and triggers a site deploy so /pricing-vault shows the update.
+# No secrets required: the job only holds the public key, so it can encrypt but never read the plaintext.
 
 on:
   schedule:
@@ -16,6 +16,9 @@ permissions:
 concurrency:
   group: pricing-weekly
   cancel-in-progress: false
+
+env:
+  DEPLOY_WEBHOOK: "https://pages-api.cloud.tencent.com/v1/webhook/de968a55bb15107ce33a33068369bbad4d77b5265074a795bfd0645ce1f025af"
 
 jobs:
   scan:
@@ -33,19 +36,21 @@ jobs:
       - name: Scan supplier sheet and update encrypted handbook
         run: node pricing/scripts/weekly-update.mjs --ci
 
-      - name: Commit updated vault (only when changed)
+      - name: Commit updated vault and trigger site deploy (only when changed)
         run: |
-          if [ -z "$(git status --porcelain pricing/vault pricing/status.json)" ]; then
+          CHANGED_PATHS="pricing/vault pricing/status.json public/pricing-vault/handbook.enc"
+          if [ -z "$(git status --porcelain $CHANGED_PATHS)" ]; then
             echo "No pricing changes detected — nothing to commit."
             exit 0
           fi
           git config user.name "vapesooo-pricing-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add pricing/vault pricing/status.json
+          git add $CHANGED_PATHS
           if git diff --cached --quiet; then
             echo "No staged changes."
             exit 0
           fi
           git commit -m "chore(pricing): weekly supplier scan update $(date -u +%Y-%m-%d)"
           git push
-          echo "Encrypted pricing handbook updated and pushed."
+          echo "Encrypted pricing handbook updated and pushed; triggering site deploy so /pricing-vault serves the new ciphertext."
+          curl -sS --max-time 30 -X POST -H "Content-Type: application/json" -d '{}' "$DEPLOY_WEBHOOK" || true

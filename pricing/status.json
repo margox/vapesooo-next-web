@@ -2,11 +2,11 @@
   "schema": 1,
   "doc_id": "DVHBQRWxUbVVXQ01p",
   "revision": 1,
-  "last_scan_at": "2026-12-30T08:04:35.112Z",
+  "last_scan_at": "2026-12-30T08:26:53.195Z",
   "last_change_at": "2026-12-30",
   "models": 70,
   "warnings": [],
   "state_hash": "3a63100ebb8b23a263f43470a3adecf6e3812dd8e709fc365d78f2062de1f8f1",
-  "handbook_sha256": "a7c6005d389fe79847f4bc589c968c53ee7051182e03342565f2447e50e192de",
-  "note": "Encrypted handbook+vault. Open locally with pricing/open-handbook.cmd"
+  "handbook_sha256": "11ff483b610365c522a506027b1c1b10b782ed39405b26a30e45ff91a9bbbb1d",
+  "note": "Encrypted handbook+vault. Open locally with pricing/open-handbook.cmd or online at https://vapesooo.com/pricing-vault"
 }

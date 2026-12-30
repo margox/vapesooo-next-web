@@ -39,6 +39,15 @@ const flavors = JSON.parse(fs.readFileSync(path.join(PRICING_DIR, 'flavors.json'
 const STATUS_PATH = path.join(PRICING_DIR, 'status.json')
 const DATA_DIR = path.join(PRICING_DIR, 'data')
 const BASELINE_PATH = path.join(DATA_DIR, 'supplier-costs.json')
+const PUBLIC_ENC_PATH = path.join(PRICING_DIR, '..', 'public', 'pricing-vault', 'handbook.enc')
+
+// The website page /pricing-vault fetches /pricing-vault/handbook.enc (static copy of the vault ciphertext).
+// Only sync when writing to the real vault directory (never during --out-dir test runs).
+function syncPublicCopy(outDir) {
+  if (path.resolve(outDir) !== path.resolve(VAULT_DIR)) return
+  fs.mkdirSync(path.dirname(PUBLIC_ENC_PATH), { recursive: true })
+  fs.copyFileSync(path.join(outDir, 'handbook.enc'), PUBLIC_ENC_PATH)
+}
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex')
 
@@ -186,6 +195,7 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, 'state.enc'), seal(Buffer.from(canonicalStr), pub))
     fs.writeFileSync(path.join(OUT_DIR, 'handbook.sha256'), sha256(buffer) + '\n')
     fs.writeFileSync(path.join(OUT_DIR, 'state.hash'), stateHash + '\n')
+    syncPublicCopy(OUT_DIR)
     const newStatus = {
       schema: 1,
       doc_id: config.supplierDoc.docId,
@@ -196,7 +206,7 @@ async function main() {
       warnings: snapshot.warnings,
       state_hash: stateHash,
       handbook_sha256: sha256(buffer),
-      note: 'Encrypted handbook+vault updated automatically (price/warehouse change detected). Open locally with pricing/open-handbook.cmd',
+      note: 'Encrypted handbook+vault updated automatically (price/warehouse change detected). Open locally with pricing/open-handbook.cmd or online at https://vapesooo.com/pricing-vault',
     }
     fs.writeFileSync(path.join(PRICING_DIR, 'status.json'), JSON.stringify(newStatus, null, 2) + '\n')
     console.log(`CHANGED: handbook updated rev=${revision} updatedAt=${updatedAt} models=${parsedModels} (encrypted for public key, no plaintext written)`)
@@ -219,6 +229,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'state.enc'), seal(Buffer.from(canonicalStr), fs.readFileSync(PUBLIC_KEY_PATH, 'utf8')))
   fs.writeFileSync(path.join(OUT_DIR, 'handbook.sha256'), handbookSha + '\n')
   fs.writeFileSync(path.join(OUT_DIR, 'state.hash'), stateHash + '\n')
+  syncPublicCopy(OUT_DIR)
   // local plaintext baseline + latest plaintext docx for convenience (both gitignored)
   fs.mkdirSync(DATA_DIR, { recursive: true })
   fs.writeFileSync(BASELINE_PATH, JSON.stringify({ baseline_date: todayStr(), revision, snapshot: canonical, changes: changelog }, null, 1) + '\n')
@@ -232,7 +243,7 @@ async function main() {
     warnings: snapshot.warnings,
     state_hash: stateHash,
     handbook_sha256: handbookSha,
-    note: 'Encrypted handbook+vault. Open locally with pricing/open-handbook.cmd',
+    note: 'Encrypted handbook+vault. Open locally with pricing/open-handbook.cmd or online at https://vapesooo.com/pricing-vault',
   }
   fs.writeFileSync(STATUS_PATH, JSON.stringify(newStatus, null, 2) + '\n')
   console.log(`local scan done: changed=${changed} revision=${revision} updatedAt=${updatedAt} models=${parsedModels} docx=${(buffer.length / 1024).toFixed(1)}KB`)

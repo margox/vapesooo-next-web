@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/pricing-vault', '/pricing-vault/'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

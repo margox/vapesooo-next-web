@@ -15,17 +15,24 @@
 | `pricing/config.json` | 汇率、加价系数、运费估算、型号清单、运费口径说明（不含供应商成本价） | ✅ |
 | `pricing/flavors.json` | 各型号口味清单（与网站公开数据一致） | ✅ |
 | `pricing/scripts/*.mjs` | 抓取供应商表 → 解析 → 对比 → 重新生成并加密手册（零依赖，Node 20 内置模块） | ✅ |
+| `public/pricing-vault/handbook.enc` | 给网页版 `/pricing-vault` 读取的密文（与 vault 内同一份，自动同步） | ✅ 密文 |
 | `pricing/data/supplier-costs.json` | 本地明文成本基线（本机扫描用） | ❌ 已忽略 |
 | `pricing/.local/` | 本地临时目录 | ❌ 已忽略 |
 
 加密方式：X25519（临时密钥 ECDH）+ HKDF-SHA256 + AES-256-GCM，信封格式见 `scripts/vault.mjs`。
-**私钥**：只保存在本机 `%USERPROFILE%\.config\vapesooo-pricing\private.pem`（或环境变量 `VAPESOOO_PRICING_KEY` 指向的文件），不在仓库里。请备份这把私钥；丢失后旧密文无法解密，只能 `keygen --force` 换新密钥并重新提交公钥与重新生成的密文。
+**主口令 / 私钥**：密钥对由主口令确定性派生 —— `scalar = SHA-256(主口令)` 作为 X25519 私钥（与 `private.pem` 等价）。主口令只交给老板本人保管（本机放在 `%USERPROFILE%\.config\vapesooo-pricing\passphrase.txt`，私钥 `private.pem` 也在同目录，均不进 git）。用同一主口令可以在任何电脑重新生成私钥：
+`node pricing/scripts/vault.mjs derive-key "<主口令>"`。
+更换主口令（旧密文将失效，需重新生成）：`node pricing/scripts/vault.mjs keygen --force --passphrase "<新口令>"` → `node pricing/scripts/weekly-update.mjs --force-change` → 提交 `pricing/vault/*` 与 `public/pricing-vault/handbook.enc`。
 
-## 我自己怎么查看手册
+## 我自己怎么查看手册（任意电脑 / 手机，无需安装）
 
+**云端网页版（推荐，家里电脑/手机都能用）**：打开 https://vapesooo.com/pricing-vault ，输入主口令 → 浏览器本地解密（口令不上传、不经过服务器；全部计算在浏览器内完成）→ 直接阅读手册，可一键「下载 Word (.docx)」「打印/存 PDF」「隐藏【内部核算】段」「按品牌跳转」。页面已 `noindex` 且 robots.txt 已屏蔽，密文文件是 `public/pricing-vault/handbook.enc`（与 `pricing/vault/handbook.enc` 同一份密文，由生成脚本自动同步）。
+原理：网页用纯 JS 实现 X25519（`src/app/[locale]/pricing-vault/x25519.js`），用 SHA-256(口令) 作私钥解开同一份 X25519+AES-256-GCM 信封，再在浏览器里解压 docx 并渲染。没有口令的人只能拿到一段乱码密文。
+
+**本机 Word 版**：
 - 双击仓库根目录下的 `pricing\open-handbook.cmd`（需要本机有 Node；脚本优先用 `%USERPROFILE%\.local\node-v20.18.0\node.exe`，否则用 PATH 里的 node）。
 - 等价命令：`node pricing/scripts/vault.mjs open`（默认解密到桌面并打开 Word；加 `--out 路径` 指定输出位置，`--no-open` 只解密不开窗口）。
-- 如果提示找不到私钥，把备份的 `private.pem` 放回 `%USERPROFILE%\.config\vapesooo-pricing\private.pem`。
+- 换电脑时：`node pricing/scripts/vault.mjs derive-key "<主口令>"` 即可在该电脑重建私钥（或直接用上面的网页版，不用装任何东西）。
 
 ## 每周自动扫描（跑在 GitHub 服务器上，无需本机开机）
 
@@ -36,6 +43,7 @@
 - 流程：`weekly-update.mjs --ci` 抓取腾讯文档供应商在线产品表（`config.json → supplierDoc`）→ 解析 70 个型号的国内发/海外仓价格、档位、起订量、是否停售/缺货、品牌备注 → 与 `state.hash` 比对。
   - 无变化：不写任何文件、不产生提交。
   - 有变化：按 `config.json` 的汇率/加价系数/运费估算重新计算报价与利润 → 生成新手册 → 用仓库公钥加密写入 `pricing/vault/handbook.enc`、`state.enc`，更新 `state.hash`、`handbook.sha256`、`status.json` → 自动提交并 push，提交信息 `chore(pricing): weekly supplier scan update <日期>`。
+- 有变化时还会把密文同步到 `public/pricing-vault/handbook.enc`，并 POST 部署 webhook，让 https://vapesooo.com/pricing-vault 立刻同步新版本（构建约 3–8 分钟）。
 - 不需要配置任何 GitHub Secrets（CI 没有私钥，读不到明文）。
 - 若供应商表结构大改导致解析失败（脚本报错、出现 WARN，或 `status.json` 中 `warnings` 非空），工作流会失败并在 GitHub Actions 页面/邮件通知里可见；本地运行 `node pricing/scripts/weekly-update.mjs --report` 同样会打印告警。
 
