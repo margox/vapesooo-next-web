@@ -4,6 +4,46 @@ import { Locales, locales } from '@/locales'
 const STATIC_PREFIXES = ['/_next/', '/api/', '/images/', '/.well-known/']
 const STATIC_PATHS = ['/favicon.ico', '/robots.txt', '/sitemap.xml']
 
+// Legacy news URLs kept from the old /news/<brand>/<slug> structure (301 to the new sections).
+const LEGACY_GUIDE_SLUGS = new Set([
+  'hifancy-what-are-dual-flavor-vape-devices',
+  'hifancy-the-evolution-of-vape-a-journey-from-vapor-to-cultural-phenomenon',
+  'hifancy-history-of-electronic-cigarettes-in-china',
+  'hifancy-juul-revolutionizing-vaping-with-innovation-and-controversy',
+  'hifancy-hifancy-storm-40000-ultimate-disposable-vape',
+  'hifancy-what-you-need-to-know-about-vegetable-glycerine-in-e-liquids',
+  'hifancy-how-do-vape-pen-batteries-work-understanding-the-science-behind-it',
+  'hifancy-understanding-the-structure-of-disposable-e-cigarettes',
+])
+const LEGACY_NEWS_SLUGS = new Set([
+  'allbar-solar-powered-solaris-25000-puffs-vape-revie-84989828',
+  'allbar-what-is-the-review-of-elfbar-raya-d3-pro-84960327',
+  'allbar-how-about-the-elfbar-bc20000-vape-84960371',
+  'allbar-how-do-you-evaluate-elf-bar-ice-king-30000-puf-84946898',
+])
+
+const getLegacyRedirectPath = (pathname: string): string | null => {
+  const segments = pathname.split('/').filter(Boolean)
+  let localePrefix = ''
+  if (segments[0] && locales.includes(segments[0] as Locales)) {
+    localePrefix = `/${segments.shift()}`
+  }
+  if (segments[0] !== 'news' || !segments[1]) return null
+  const [, brand, slug] = segments
+  if (brand === 'hifancy') {
+    if (!slug) return `${localePrefix}/guides`
+    if (!segments[3] && LEGACY_GUIDE_SLUGS.has(slug)) return `${localePrefix}/guides/${slug}`
+    return null
+  }
+  if (brand === 'allbar') {
+    if (!slug) return `${localePrefix}/news`
+    if (!segments[3] && LEGACY_NEWS_SLUGS.has(slug)) return `${localePrefix}/news/${slug}`
+    return null
+  }
+  if (brand === 'alibarbar' && segments.length <= 3) return `${localePrefix}/news`
+  return null
+}
+
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host')?.split(':')[0].toLowerCase()
   const forwardedProtocol = request.headers.get('x-forwarded-proto')
@@ -33,6 +73,14 @@ export function middleware(request: NextRequest) {
     const canonicalUrl = request.nextUrl.clone()
     canonicalUrl.pathname = pathname.slice(`/${Locales.EN}`.length) || '/'
     return NextResponse.redirect(canonicalUrl, 301)
+  }
+
+  // Legacy brand news URLs (English unprefixed and locale-prefixed) → new Guides / News URLs.
+  const legacyTarget = getLegacyRedirectPath(pathname)
+  if (legacyTarget) {
+    const legacyUrl = request.nextUrl.clone()
+    legacyUrl.pathname = legacyTarget
+    return NextResponse.redirect(legacyUrl, 301)
   }
 
   // Prefixed non-default locales are served as-is.
