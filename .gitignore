@@ -47,3 +47,5 @@ next-env.d.ts
 seo/news-briefs/_work/
 seo/drafts/_repair-*.json
 seo/drafts/_*.json
+
+seo/node_modules/
