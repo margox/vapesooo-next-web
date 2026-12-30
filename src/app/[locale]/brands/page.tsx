@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { LocalizedLink } from '@/components/Link'
 import { getVisibleBrandNames, products as productsData, sortBrandsForDisplay } from '@/data/index'
 import { t, Locales } from '@/locales'
@@ -37,28 +36,23 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
             <LocalizedLink
               key={brand}
               href={`/products/brand/${brand.toLowerCase()}`}
-              className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-lime-600 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
+              className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-lime-600 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
               {cover && (
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-50 dark:bg-gray-700">
-                  <Image
-                    src={cover}
-                    alt={brand}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
+                <Image
+                  src={cover}
+                  alt={brand}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                />
               )}
-              <div className="flex items-center justify-between gap-2 border-t border-gray-100 px-4 py-3 dark:border-gray-700">
-                <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold uppercase text-gray-900 dark:text-white">
-                    {brand}
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
-                    {total} {productsLabel}
-                  </div>
-                </div>
-                <ArrowRightIcon className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-lime-600" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/55 px-3 text-center transition-colors duration-300 group-hover:bg-black/40">
+                <span className="text-base font-bold uppercase tracking-wide text-white drop-shadow sm:text-lg">
+                  {brand}
+                </span>
+                <span className="text-xs text-white/80 sm:text-sm">
+                  {total} {productsLabel}
+                </span>
               </div>
             </LocalizedLink>
           )
