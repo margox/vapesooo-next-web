@@ -16,7 +16,7 @@ export const brandNames = Object.keys(products).filter((brand) => products[brand
 
 export const brands = brandNames.map((brand) => products[brand])
 
-const featuredBrandOrder = ['stagbar', 'jnr', 'fumot', 'vozol', 'uwin', 'vapme', 'razzbar', 'fihp', 'al fakher', 'rock me', 'hifancy', 'merrymi', 'fizzy', 'eonys', 'airmez']
+const featuredBrandOrder = ['stagbar', 'hifancy', 'eonys', 'merrymi', 'razzbar', 'airmez', 'jnr', 'al fakher', 'fumot', 'vozol', 'uwin', 'vapme', 'fihp', 'rock me', 'fizzy']
 
 export const sortBrandsForDisplay = (a: string, b: string) => {
   const aPriority = featuredBrandOrder.indexOf(a.toLowerCase())

@@ -101,7 +101,7 @@ export default function Header({ brands }: HeaderProps) {
               {t('common.brands')}
             </span>
             <div className="pointer-events-none min-w-48 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 transition-opacity duration-300 absolute left-0 mt-0 top-full bg-white border border-black/5 bg-clip-padding z-10">
-              {brands.slice(0, 7).map((brand) => (
+              {brands.slice(0, 8).map((brand) => (
                 <div
                   key={brand.name}
                   className="relative group/brand"
@@ -284,7 +284,7 @@ export default function Header({ brands }: HeaderProps) {
               className={`transition-all duration-300 overflow-hidden bg-gray-50 ${
                 mobileBrandsMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
               }`}>
-              {brands.slice(0, 7).map((brand) => (
+              {brands.slice(0, 8).map((brand) => (
                 <LocalizedLink
                   key={brand.name}
                   href={`/products/brand/${brand.name.toLowerCase()}`}
