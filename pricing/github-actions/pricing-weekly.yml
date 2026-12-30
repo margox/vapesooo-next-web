@@ -1,0 +1,51 @@
+name: Pricing Weekly Scan
+
+# Scans the supplier online price sheet every Monday 09:00 (Asia/Shanghai) and, when prices,
+# warehouse availability (China / EU) or supplier notes changed, regenerates the encrypted
+# sales-script handbook and commits it to the repo. No secrets required: the job only holds
+# the public key, so it can encrypt but never read the plaintext handbook or supplier costs.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # 01:00 UTC = 09:00 Asia/Shanghai, every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pricing-weekly
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Scan supplier sheet and update encrypted handbook
+        run: node pricing/scripts/weekly-update.mjs --ci
+
+      - name: Commit updated vault (only when changed)
+        run: |
+          if [ -z "$(git status --porcelain pricing/vault pricing/status.json)" ]; then
+            echo "No pricing changes detected — nothing to commit."
+            exit 0
+          fi
+          git config user.name "vapesooo-pricing-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pricing/vault pricing/status.json
+          if git diff --cached --quiet; then
+            echo "No staged changes."
+            exit 0
+          fi
+          git commit -m "chore(pricing): weekly supplier scan update $(date -u +%Y-%m-%d)"
+          git push
+          echo "Encrypted pricing handbook updated and pushed."

@@ -10,6 +10,9 @@
     "cos:upload": "node scripts/upload-cos.mjs",
     "jnr:import": "node scripts/import-jnr-products.mjs",
     "deploy:notify": "node scripts/notify-deploy.mjs",
+    "pricing:scan": "node pricing/scripts/weekly-update.mjs",
+    "pricing:report": "node pricing/scripts/weekly-update.mjs --report",
+    "pricing:open": "node pricing/scripts/vault.mjs open",
     "seo:brief": "node seo/scripts/seo-news-brief.mjs",
     "seo:audit": "node seo/scripts/seo-article-audit.mjs",
     "seo:status": "node seo/scripts/seo-status.mjs"

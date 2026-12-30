@@ -49,3 +49,9 @@ seo/drafts/_repair-*.json
 seo/drafts/_*.json
 
 seo/node_modules/
+
+# Pricing handbook working files (confidential plaintext stays local; only encrypted vault files are committed)
+pricing/data/
+pricing/.local/
+pricing/**/*.local.docx
+!pricing/vault/public-key.pem
