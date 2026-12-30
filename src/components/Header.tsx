@@ -101,7 +101,7 @@ export default function Header({ brands }: HeaderProps) {
               {t('common.brands')}
             </span>
             <div className="pointer-events-none min-w-48 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 transition-opacity duration-300 absolute left-0 mt-0 top-full bg-white border border-black/5 bg-clip-padding z-10">
-              {brands.map((brand) => (
+              {brands.slice(0, 7).map((brand) => (
                 <div
                   key={brand.name}
                   className="relative group/brand"
@@ -149,6 +149,12 @@ export default function Header({ brands }: HeaderProps) {
                   )}
                 </div>
               ))}
+              <LocalizedLink
+                href="/brands"
+                className="flex items-center justify-between gap-3 border-t border-black/5 px-6 py-4 text-sm font-semibold uppercase tracking-wide text-lime-600 hover:bg-gray-50 hover:text-lime-700">
+                {t('common.viewAll')}
+                <span aria-hidden="true">→</span>
+              </LocalizedLink>
             </div>
           </div>
 
@@ -278,7 +284,7 @@ export default function Header({ brands }: HeaderProps) {
               className={`transition-all duration-300 overflow-hidden bg-gray-50 ${
                 mobileBrandsMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
               }`}>
-              {brands.map((brand) => (
+              {brands.slice(0, 7).map((brand) => (
                 <LocalizedLink
                   key={brand.name}
                   href={`/products/brand/${brand.name.toLowerCase()}`}
@@ -288,6 +294,11 @@ export default function Header({ brands }: HeaderProps) {
                   {brand.name}
                 </LocalizedLink>
               ))}
+              <LocalizedLink
+                href="/brands"
+                className="block px-10 py-3 text-base font-semibold uppercase text-lime-600 hover:bg-gray-100 hover:text-lime-700">
+                {t('common.viewAll')} →
+              </LocalizedLink>
             </div>
           </div>
 
