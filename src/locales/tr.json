@@ -28,7 +28,9 @@
     "searchProducts": "Ürünler",
     "searchNews": "Haberler",
     "searchNoResults": "Sonuç bulunamadı",
-    "searching": "Aranıyor..."
+    "searching": "Aranıyor...",
+    "guides": "Rehberler",
+    "searchGuides": "Rehberler"
   },
   "hero": {
     "title": "Premium Vape Ürünleri"
@@ -71,5 +73,25 @@
   "meta": {
     "title": "Vapesooo - Premium Vape Ürünleri",
     "description": "E-sigara, vape modları, e-sıvılar ve aksesuarlar dahil olmak üzere geniş premium vape ürün yelpazemizi keşfedin."
+  },
+  "articles": {
+    "guidesTitle": "Vape Rehberleri ve Nasıl Yapılır",
+    "guidesSubtitle": "Cihazlar, aromalar, şarj, saklama ve doğru vape seçimi hakkında kalıcı rehberler.",
+    "newsTitle": "Vape Sektörü Haberleri",
+    "newsSubtitle": "Dünyadan en son elektronik sigara haberleri, mevzuat güncellemeleri ve pazar raporları.",
+    "readingTime": "{{minutes}} dk okuma",
+    "updatedOn": "Güncellendi",
+    "byAuthor": "Yazar",
+    "sources": "Kaynaklar",
+    "imageCredit": "Görsel",
+    "toc": "Bu sayfada",
+    "relatedGuides": "İlgili rehberler",
+    "relatedNews": "Daha fazla haber",
+    "relatedProducts": "İlgili ürünler",
+    "viewAllGuides": "Tüm rehberler",
+    "viewAllNews": "Tüm haberler",
+    "emptyGuides": "Yeni rehberler yakında.",
+    "emptyNews": "Yeni sektör haberleri yakında.",
+    "newsDisclaimer": "Bu makale yalnızca genel bilgi amaçlıdır; tıbbi, hukuki veya satın alma tavsiyesi değildir. Nikotinli ürünler yalnızca yetişkinler içindir."
   }
 }

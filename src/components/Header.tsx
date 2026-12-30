@@ -64,6 +64,7 @@ export default function Header({ brands }: HeaderProps) {
   const isStore = currentRoute === '/products'
   const isAbout = currentRoute.startsWith('/about')
   const isNews = currentRoute.startsWith('/news')
+  const isGuides = currentRoute.startsWith('/guides')
   const isBrandsPage = currentRoute.startsWith('/products/brand/')
   const isFAQ = currentRoute.startsWith('/faq')
   const currentBrand = brand
@@ -159,6 +160,14 @@ export default function Header({ brands }: HeaderProps) {
               </LocalizedLink>
             </div>
           </div>
+
+          <LocalizedLink
+            href="/guides"
+            className={`flex items-center hover:text-lime-600 h-16 text-gray-700 text-base font-medium uppercase ${
+              isGuides ? 'text-lime-600' : 'text-slate-80'
+            }`}>
+            {t('common.guides')}
+          </LocalizedLink>
 
           <LocalizedLink
             href="/news"
@@ -313,6 +322,15 @@ export default function Header({ brands }: HeaderProps) {
               </LocalizedLink>
             </div>
           </div>
+
+          {/* Guides link */}
+          <LocalizedLink
+            href="/guides"
+            className={`block px-6 py-3 text-base font-medium uppercase ${
+              isGuides ? 'text-lime-600' : 'text-slate-800'
+            } hover:text-lime-600 hover:bg-gray-50`}>
+            {t('common.guides')}
+          </LocalizedLink>
 
           {/* Add News link */}
           <LocalizedLink

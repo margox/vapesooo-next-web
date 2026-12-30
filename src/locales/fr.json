@@ -28,7 +28,9 @@
     "searchProducts": "Produits",
     "searchNews": "Actualités",
     "searchNoResults": "Aucun résultat trouvé",
-    "searching": "Recherche en cours..."
+    "searching": "Recherche en cours...",
+    "guides": "Guides",
+    "searchGuides": "Guides"
   },
   "hero": {
     "title": "Produits Vape Premium"
@@ -95,5 +97,25 @@
     },
     "whatsAppNote": "Disponible pour les demandes professionnelles 24h/24 et 7j/7",
     "businessHours": "Heures d'ouverture: du lundi au vendredi, de 9h00 à 18h00 (GMT+8)"
+  },
+  "articles": {
+    "guidesTitle": "Guides et conseils sur le vapotage",
+    "guidesSubtitle": "Des guides pratiques sur les appareils, les saveurs, la recharge, le rangement et le choix du bon produit.",
+    "newsTitle": "Actualités de l'industrie du vapotage",
+    "newsSubtitle": "Dernières actualités de la cigarette électronique, évolutions réglementaires et études de marché dans le monde.",
+    "readingTime": "{{minutes}} min de lecture",
+    "updatedOn": "Mis à jour",
+    "byAuthor": "Par",
+    "sources": "Sources",
+    "imageCredit": "Image",
+    "toc": "Sur cette page",
+    "relatedGuides": "Guides associés",
+    "relatedNews": "Plus d'actualités",
+    "relatedProducts": "Produits associés",
+    "viewAllGuides": "Voir tous les guides",
+    "viewAllNews": "Voir toutes les actualités",
+    "emptyGuides": "De nouveaux guides arrivent bientôt.",
+    "emptyNews": "De nouvelles actualités arrivent bientôt.",
+    "newsDisclaimer": "Cet article est fourni à titre informatif uniquement et ne constitue pas un conseil médical, juridique ou d'achat. Les produits contenant de la nicotine sont réservés aux adultes."
   }
 }

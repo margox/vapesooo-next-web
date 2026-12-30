@@ -42,3 +42,8 @@ next-env.d.ts
 # Cloudflare OpenNext build
 .open-next/
 .wrangler/
+
+# SEO pipeline scratch
+seo/news-briefs/_work/
+seo/drafts/_repair-*.json
+seo/drafts/_*.json

@@ -1,0 +1,211 @@
+{
+  "version": "1.1.7-vapesooo.1",
+  "effectiveDate": "2026-12-30",
+  "reviewCadence": "monthly (first Monday) and whenever Google policies, the product catalogue, or measured GSC performance change materially",
+  "site": {
+    "name": "Vapesooo",
+    "url": "https://vapesooo.com",
+    "timezone": "Asia/Shanghai",
+    "contentRoot": "src/data/articles",
+    "productCatalogue": "src/data/products.json"
+  },
+  "writer": {
+    "provider": "OpenCode automation agent (research + writing + translation)",
+    "models": ["agent default model (cheap/fast)"]
+  },
+  "auditor": {
+    "name": "Vapesooo SEO Editorial Audit (independent automation session)"
+  },
+  "author": "Vapesooo Editorial",
+  "locales": ["en", "fr", "es", "de", "it", "pt", "ru", "pl"],
+  "translatedLocales": ["fr", "es", "de", "it", "pt", "ru", "pl"],
+  "limits": {
+    "titleMin": 15,
+    "titleMax": 70,
+    "summaryMin": 60,
+    "summaryMax": 160,
+    "minWords": 350,
+    "newsMinWords": 700,
+    "newsMaxWords": 1800,
+    "evergreenMaxWords": 1000,
+    "localeWordsMin": 150,
+    "localeRatioMin": 0.5,
+    "localeRatioMax": 1.8,
+    "keyFactsMin": 3,
+    "keyFactsMax": 5,
+    "faqMin": 3,
+    "faqMax": 5,
+    "h2Min": 2,
+    "tagsMin": 1,
+    "tagsMax": 5,
+    "maxRepairAttempts": 1,
+    "topicSimilarityMax": 0.65,
+    "numericRetentionMin": 0.85
+  },
+  "types": {
+    "news": {
+      "minWords": 700,
+      "targetWords": "900-1400",
+      "maxWords": 1800,
+      "requireBrief": true,
+      "minBriefFacts": 3,
+      "targetBriefFacts": "5-8",
+      "externalLinksMin": 1,
+      "externalLinksMax": 3,
+      "productLinksAllowed": false,
+      "productCtaRequired": false,
+      "requireExternalImage": true,
+      "faqRequired": false,
+      "h2Min": 2
+    },
+    "evergreen": {
+      "minWords": 350,
+      "targetWords": "500-850",
+      "maxWords": 1000,
+      "requireBrief": false,
+      "externalLinksMin": 0,
+      "externalLinksMax": 0,
+      "productLinksAllowed": true,
+      "productCtaRequired": true,
+      "requireExternalImage": false,
+      "faqRequired": true,
+      "h2Min": 3
+    }
+  },
+  "coverImageRules": {
+    "newsPrefix": "/images/seo/news/",
+    "guidePrefix": "/images/seo/guides/",
+    "minWidth": 1200,
+    "sharpnessMin": 300,
+    "meanMax": 195,
+    "clipMaxPct": 8,
+    "cooldownDays": 7
+  },
+  "qualityRubric": {
+    "directAnswerWithinWords": 100,
+    "minConcreteFacts": 3,
+    "maxRepeatedSentenceRatio": 0.12,
+    "maxRepeatedParagraphRatio": 0.2,
+    "maxFillerPhraseHits": 2,
+    "fillerPhrases": [
+      "in today's fast-paced",
+      "it is important to consider",
+      "several factors come into play",
+      "when it comes to choosing",
+      "can help you make an informed decision",
+      "plays a crucial role",
+      "a wide range of options",
+      "as we all know"
+    ],
+    "guidance": "No padding. Length must follow topic substance within each type's range; every paragraph must add concrete information, steps, examples or sourced facts."
+  },
+  "compliance": {
+    "allowedNewsCategories": ["policy", "industry", "product-tech", "market", "health-science", "youth-safety", "illegal-enforcement"],
+    "sensitiveCategories": ["health-science", "youth-safety", "illegal-enforcement"],
+    "sensitiveProductCta": "forbidden",
+    "blockedAutoTopics": ["etomidate", "依托咪酯", "咪酯", "上头电子烟", "drug-laced", "cannabis", "thc", "cbd", "weed"],
+    "healthRule": "Report cited findings accurately with named sources; never claim vape is safe, healthier, a quitting aid or risk-free; sensitive-category articles must not include product links or sales CTAs.",
+    "brandSafetyRules": [
+      "Never use unlicensed celebrity or influencer photos; never imply a celebrity uses or endorses vape products.",
+      "Never use third-party brand logos, product photos or trademarks in images, titles or product tie-ins; text-only factual editorial mention is allowed only when newsworthy and never implies partnership or endorsement.",
+      "No unverified gossip, private-life rumors, minors, illegal-drug glamour, competitor smears or clickbait celebrity/brand keyword titles.",
+      "Use own product media or licensed/generic images only; news covers must come from the external news source image supplied in the brief with credit."
+    ],
+    "sourceLinkAllowlist": [
+      "who.int", "gov.uk", "gov.cn", "samr.gov.cn", "stma.gov.cn", "ec.europa.eu", "europa.eu", "eur-lex.europa.eu",
+      "reuters.com", "apnews.com", "bbc.com", "theguardian.com", "ft.com", "bloomberg.com", "cnbc.com",
+      "nikkei.com", "koreaherald.com", "yonhapnews.co.kr", "hk.gov.hk", "mof.gov.ae", "fda.gov", "cdc.gov",
+      "nih.gov", "pubmed.ncbi.nlm.nih.gov", "thelancet.com", "jamanetwork.com", "bmj.com", "nature.com",
+      "sciencedirect.com", "tobaccoreporter.com", "vaping360.com", "vapingpost.com", "ecigintelligence.com"
+    ]
+  },
+  "titleStopwords": [
+    "the", "a", "an", "and", "or", "of", "for", "to", "in", "on", "with", "is", "are", "vs",
+    "und", "der", "die", "das", "la", "el", "de", "del", "y", "en", "i", "w", "na", "do", "za", "que", "como", "si"
+  ],
+  "requiredLinks": ["/products", "/contact"],
+  "requiredProductLink": true,
+  "externalLinksAllowedForEvergreen": false,
+  "bannedClaims": [
+    "safe", "safety", "cure", "cures", "medical", "doctor", "quit smoking",
+    "guarantee", "guaranteed", "best in the world", "clinically proven", "fda approved",
+    "health benefit", "health benefits", "side effects", "therapeutic", "treatment",
+    "popular choice", "most popular", "best seller", "bestseller", "top rated", "number one"
+  ],
+  "nonEnglishQueryWords": [
+    "sabor", "sabores", "smak", "smaki", "smakow", "gusto", "gusti", "geschmack", "sorte",
+    "iz", "izek", "izu", "arom", "aroma", "como", "cómo", "que", "qué", "para", "cargado",
+    "descarga", "gdzie", "jak", "ile", "czy", "cena", "come", "dove", "quale", "quanto", "perche", "perché", "prezzo",
+    "was", "wie", "welche", "welcher", "oder", "und", "für", "mit", "preis", "kaufen"
+  ],
+  "topicPillars": [
+    {
+      "id": "comparison",
+      "label": "Model comparisons",
+      "match": [" vs ", "versus", "compare", "comparison", "difference", "which lasts", "which to choose", "compared"],
+      "maxPerWeek": 3
+    },
+    {
+      "id": "charging-battery",
+      "label": "Charging and battery",
+      "match": ["charge", "charging", "charger", "battery", "usb-c", "usb c", "blink", "blinking", "power", "carga", "carica", "ricarica", "ladow", "bateria", "batterie"],
+      "maxPerWeek": 2
+    },
+    {
+      "id": "cleaning-care",
+      "label": "Cleaning, storage and device care",
+      "match": ["clean", "cleaning", "mouthpiece", "care", "maintenance", "store", "storage", "temperature", "humid", "pulire", "conservare", "almacenar", "pielegnacja"],
+      "maxPerWeek": 2
+    },
+    {
+      "id": "flavor",
+      "label": "Flavours and e-liquid",
+      "match": ["flavor", "flavors", "flavour", "flavours", "smak", "sabor", "gusto", "geschmack", "berry", "menthol", "mint", "ice", "mango", "peach", "grape", "watermelon", "cola", "e-liquid", "liquid", "nicotine strength"],
+      "maxPerWeek": 2
+    },
+    {
+      "id": "troubleshooting-howto",
+      "label": "How-to and troubleshooting",
+      "match": ["how to", "how do", "why", "what to do", "guide", "instructions", "use", "using", "switch", "replace", "empty", "burnt", "leak", "not working", "problem"],
+      "maxPerWeek": 2
+    },
+    {
+      "id": "ordering-authenticity",
+      "label": "Ordering, shipping and authenticity",
+      "match": ["order", "ordering", "authentic", "authenticity", "delivery", "shipping", "warehouse", "tracking", "where to buy", "wholesale", "supplier", "china warehouse", "eu warehouse"],
+      "maxPerWeek": 1
+    },
+    {
+      "id": "general-education",
+      "label": "General product education",
+      "match": [],
+      "maxPerWeek": 2
+    }
+  ],
+  "fallbackTopics": [
+    { "phrase": "Vozol Rave 40K vs Vozol Star 40K: which should you choose", "pillar": "comparison" },
+    { "phrase": "Fumot ECO 2in1 50K vs Fumot ECO 4in1 80K compared", "pillar": "comparison" },
+    { "phrase": "JNR Falcon 16000 vs JNR Falcon-X 18000: differences explained", "pillar": "comparison" },
+    { "phrase": "Uwin Twins Crystal 40K vs Uwin Tornado Beat 35K", "pillar": "comparison" },
+    { "phrase": "RazzBar 100K vs RazzBar 160K 3-in-1: which fits you", "pillar": "comparison" },
+    { "phrase": "AL Fakher Mega Max 40K vs AL Fakher CloudX 60K", "pillar": "comparison" },
+    { "phrase": "How to charge a Vozol Star 40K safely", "pillar": "charging-battery" },
+    { "phrase": "Why does my disposable vape blink when I charge it", "pillar": "charging-battery" },
+    { "phrase": "How long does a Uwin Digital Box 200K take to charge", "pillar": "charging-battery" },
+    { "phrase": "How to store disposable vapes properly at home", "pillar": "cleaning-care" },
+    { "phrase": "How to keep a vape mouthpiece clean", "pillar": "cleaning-care" },
+    { "phrase": "Disposable vape care in hot weather", "pillar": "cleaning-care" },
+    { "phrase": "AL Fakher e-liquid 10ml vs 30ml: which strength to choose", "pillar": "flavor" },
+    { "phrase": "How to choose between ice and menthol vape flavours", "pillar": "flavor" },
+    { "phrase": "VAPME CRYSTAL flavour guide for adult vapers", "pillar": "flavor" },
+    { "phrase": "Why is my disposable vape not hitting and how to check it", "pillar": "troubleshooting-howto" },
+    { "phrase": "What to do if your vape tastes burnt", "pillar": "troubleshooting-howto" },
+    { "phrase": "How to switch flavours on a multi-flavour vape", "pillar": "troubleshooting-howto" },
+    { "phrase": "China warehouse vs EU warehouse vape shipping explained", "pillar": "ordering-authenticity" },
+    { "phrase": "How to order vapes wholesale from Vapesooo", "pillar": "ordering-authenticity" },
+    { "phrase": "What does 50000 puffs mean on a disposable vape", "pillar": "general-education" },
+    { "phrase": "How many puffs per day is typical for adult vapers", "pillar": "general-education" },
+    { "phrase": "Nicotine strength guide for disposable vapes", "pillar": "general-education" },
+    { "phrase": "What is the difference between 2% and 5% nicotine", "pillar": "general-education" }
+  ]
+}

@@ -32,7 +32,9 @@
     "searchProducts": "Produkte",
     "searchNews": "News",
     "searchNoResults": "Keine Ergebnisse gefunden",
-    "searching": "Suche läuft..."
+    "searching": "Suche läuft...",
+    "guides": "Ratgeber",
+    "searchGuides": "Ratgeber"
   },
   "hero": {
     "title": "Premium Vape Produkte"
@@ -93,5 +95,25 @@
       "successMessage": "Ihre Nachricht wurde erfolgreich gesendet. Wir werden uns bald bei Ihnen melden!",
       "errorMessage": "Beim Senden Ihrer Nachricht ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut."
     }
+  },
+  "articles": {
+    "guidesTitle": "Vape-Ratgeber & Anleitungen",
+    "guidesSubtitle": "Praxisnahe Ratgeber zu Geräten, Aromen, Laden, Aufbewahrung und der Wahl des richtigen Vapes.",
+    "newsTitle": "News aus der Vape-Branche",
+    "newsSubtitle": "Aktuelle Nachrichten aus der E-Zigaretten-Branche, regulatorische Updates und Marktberichte aus aller Welt.",
+    "readingTime": "{{minutes}} Min. Lesezeit",
+    "updatedOn": "Aktualisiert",
+    "byAuthor": "Von",
+    "sources": "Quellen",
+    "imageCredit": "Bild",
+    "toc": "Auf dieser Seite",
+    "relatedGuides": "Verwandte Ratgeber",
+    "relatedNews": "Weitere News",
+    "relatedProducts": "Passende Produkte",
+    "viewAllGuides": "Alle Ratgeber ansehen",
+    "viewAllNews": "Alle News ansehen",
+    "emptyGuides": "Neue Ratgeber folgen in Kürze.",
+    "emptyNews": "Neue Branchen-News folgen in Kürze.",
+    "newsDisclaimer": "Dieser Artikel dient ausschließlich der allgemeinen Information und stellt keine medizinische, rechtliche oder Kaufberatung dar. Nikotinhaltige Produkte sind nur für Erwachsene bestimmt."
   }
 }

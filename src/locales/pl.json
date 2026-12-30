@@ -28,7 +28,9 @@
     "searchProducts": "Produkty",
     "searchNews": "Aktualności",
     "searchNoResults": "Nie znaleziono wyników",
-    "searching": "Wyszukiwanie..."
+    "searching": "Wyszukiwanie...",
+    "guides": "Poradniki",
+    "searchGuides": "Poradniki"
   },
   "hero": {
     "title": "Premium produkty do vapowania"
@@ -93,5 +95,25 @@
       "successMessage": "Twoja wiadomość została wysłana pomyślnie. Wkrótce się z Tobą skontaktujemy!",
       "errorMessage": "Wystąpił błąd podczas wysyłania wiadomości. Spróbuj ponownie później."
     }
+  },
+  "articles": {
+    "guidesTitle": "Poradniki i instrukcje vapingowe",
+    "guidesSubtitle": "Praktyczne poradniki dotyczące urządzeń, smaków, ładowania, przechowywania i wyboru odpowiedniego vape.",
+    "newsTitle": "Wiadomości z branży vapingowej",
+    "newsSubtitle": "Najnowsze wiadomości z branży e-papierosów, zmiany przepisów i raporty rynkowe z całego świata.",
+    "readingTime": "{{minutes}} min czytania",
+    "updatedOn": "Zaktualizowano",
+    "byAuthor": "Autor",
+    "sources": "Źródła",
+    "imageCredit": "Zdjęcie",
+    "toc": "Na tej stronie",
+    "relatedGuides": "Powiązane poradniki",
+    "relatedNews": "Więcej wiadomości",
+    "relatedProducts": "Powiązane produkty",
+    "viewAllGuides": "Wszystkie poradniki",
+    "viewAllNews": "Wszystkie wiadomości",
+    "emptyGuides": "Nowe poradniki już wkrótce.",
+    "emptyNews": "Nowe wiadomości branżowe już wkrótce.",
+    "newsDisclaimer": "Ten artykuł ma charakter wyłącznie informacyjny i nie stanowi porady medycznej, prawnej ani zakupowej. Produkty z nikotyną są przeznaczone wyłącznie dla dorosłych."
   }
 }

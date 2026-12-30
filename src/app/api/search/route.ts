@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getVisibleBrandNames, isBrandExcluded, products as productsData, sortBrandsForDisplay } from '@/data/index'
-import { getNewsData } from '@/data/server'
+import { getVisibleBrandNames, products as productsData, sortBrandsForDisplay } from '@/data/index'
+import { getArticles } from '@/data/articles'
 import { Locales } from '@/locales'
 
 export const dynamic = 'force-dynamic'
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   const locale = (Object.values(Locales) as string[]).includes(localeParam) ? (localeParam as Locales) : Locales.EN
 
   if (!rawQuery) {
-    return NextResponse.json({ brands: [], products: [], news: [] })
+    return NextResponse.json({ brands: [], products: [], guides: [], news: [] })
   }
 
   const tokens = normalize(rawQuery)
@@ -63,31 +63,25 @@ export async function GET(request: NextRequest) {
   })
   const products = productMatches.slice(0, 16)
 
-  // News (localized title / description / brand)
-  const newsMatches: Array<{ brand: string; slug: string; title: string; description: string; lastModified: number }> = []
-  for (const brandNews of getNewsData()) {
-    if (isBrandExcluded(locale, brandNews.brand)) continue
-    for (const item of brandNews.news) {
-      const content = item[locale] || item[Locales.EN]
-      if (!content) continue
-      if (matches(`${content.title} ${content.description} ${brandNews.brand}`)) {
-        newsMatches.push({
-          brand: brandNews.brand,
-          slug: item.slug,
+  // Guides and daily news articles
+  const articleMatches = (type: 'evergreen' | 'news') =>
+    getArticles(type)
+      .map((article) => {
+        const content = article.locales[locale] || article.locales.en
+        const haystack = `${content.title} ${content.summary} ${(article.tags || []).join(' ')}`
+        if (!matches(haystack)) return null
+        return {
+          slug: article.slug,
+          href: `${type === 'news' ? '/news' : '/guides'}/${article.slug}`,
           title: content.title,
-          description: (content.description || '').slice(0, 160),
-          lastModified: item.lastModified ? new Date(item.lastModified).getTime() : 0,
-        })
-      }
-    }
-  }
-  newsMatches.sort((a, b) => b.lastModified - a.lastModified)
-  const news = newsMatches.slice(0, 8).map((item) => ({
-    brand: item.brand,
-    slug: item.slug,
-    title: item.title,
-    description: item.description,
-  }))
+          summary: content.summary.slice(0, 140),
+          date: article.publishedAt,
+        }
+      })
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+      .slice(0, 8)
+  const guides = articleMatches('evergreen')
+  const news = articleMatches('news')
 
-  return NextResponse.json({ brands, products, news })
+  return NextResponse.json({ brands, products, guides, news })
 }

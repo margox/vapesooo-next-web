@@ -29,7 +29,9 @@
     "searchProducts": "Prodotti",
     "searchNews": "Notizie",
     "searchNoResults": "Nessun risultato trovato",
-    "searching": "Ricerca in corso..."
+    "searching": "Ricerca in corso...",
+    "guides": "Guide",
+    "searchGuides": "Guide"
   },
   "hero": {
     "title": "Prodotti Vape Premium"
@@ -94,5 +96,25 @@
       "successMessage": "Il tuo messaggio è stato inviato con successo. Ti risponderemo presto!",
       "errorMessage": "Si è verificato un errore durante l'invio del messaggio. Riprova più tardi."
     }
+  },
+  "articles": {
+    "guidesTitle": "Guide e consigli sullo svapo",
+    "guidesSubtitle": "Guide pratiche su dispositivi, gusti, ricarica, conservazione e scelta del dispositivo giusto.",
+    "newsTitle": "Notizie dal settore dello svapo",
+    "newsSubtitle": "Ultime notizie sul settore delle sigarette elettroniche, aggiornamenti normativi e report di mercato da tutto il mondo.",
+    "readingTime": "{{minutes}} min di lettura",
+    "updatedOn": "Aggiornato",
+    "byAuthor": "Di",
+    "sources": "Fonti",
+    "imageCredit": "Immagine",
+    "toc": "In questa pagina",
+    "relatedGuides": "Guide correlate",
+    "relatedNews": "Altre notizie",
+    "relatedProducts": "Prodotti correlati",
+    "viewAllGuides": "Vedi tutte le guide",
+    "viewAllNews": "Vedi tutte le notizie",
+    "emptyGuides": "Nuove guide in arrivo.",
+    "emptyNews": "Nuove notizie dal settore in arrivo.",
+    "newsDisclaimer": "Questo articolo ha solo scopo informativo e non costituisce consulenza medica, legale o d'acquisto. I prodotti con nicotina sono destinati esclusivamente agli adulti."
   }
 }

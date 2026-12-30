@@ -34,9 +34,25 @@ export default function Footer() {
                 </LocalizedLink>
               </li>
               <li>
-                <a href="#" className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                <LocalizedLink
+                  href="/guides"
+                  className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                  {t('common.guides')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink
+                  href="/news"
+                  className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                  {t('common.news')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink
+                  href="/contact"
+                  className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
                   {t('common.contact')}
-                </a>
+                </LocalizedLink>
               </li>
             </ul>
           </div>

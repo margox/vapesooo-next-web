@@ -28,7 +28,9 @@
     "searchProducts": "Products",
     "searchNews": "News",
     "searchNoResults": "No results found",
-    "searching": "Searching..."
+    "searching": "Searching...",
+    "guides": "Guides",
+    "searchGuides": "Guides"
   },
   "hero": {
     "title": "Premium Vape Products"
@@ -94,5 +96,25 @@
     },
     "whatsAppNote": "Available for business inquiries 24/7",
     "businessHours": "Business hours: Monday to Friday, 9:00 AM - 6:00 PM (GMT+8)"
+  },
+  "articles": {
+    "guidesTitle": "Vape Guides & How-To",
+    "guidesSubtitle": "Evergreen guides on vape devices, flavours, charging, storage and choosing the right device.",
+    "newsTitle": "Vape Industry News",
+    "newsSubtitle": "Latest e-cigarette industry news, policy updates and market reports from around the world.",
+    "readingTime": "{{minutes}} min read",
+    "updatedOn": "Updated",
+    "byAuthor": "By",
+    "sources": "Sources",
+    "imageCredit": "Image",
+    "toc": "On this page",
+    "relatedGuides": "Related Guides",
+    "relatedNews": "More News",
+    "relatedProducts": "Related Products",
+    "viewAllGuides": "View all guides",
+    "viewAllNews": "View all news",
+    "emptyGuides": "New guides are coming soon.",
+    "emptyNews": "New industry news is coming soon.",
+    "newsDisclaimer": "This article is for general information only and does not constitute medical, legal or purchasing advice. Nicotine products are for adults only."
   }
 }

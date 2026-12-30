@@ -9,7 +9,10 @@
     "lint": "next lint",
     "cos:upload": "node scripts/upload-cos.mjs",
     "jnr:import": "node scripts/import-jnr-products.mjs",
-    "deploy:notify": "node scripts/notify-deploy.mjs"
+    "deploy:notify": "node scripts/notify-deploy.mjs",
+    "seo:brief": "node seo/scripts/seo-news-brief.mjs",
+    "seo:audit": "node seo/scripts/seo-article-audit.mjs",
+    "seo:status": "node seo/scripts/seo-status.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -30,6 +33,7 @@
     "dotenv": "^16.4.7",
     "eslint": "^9",
     "eslint-config-next": "15.2.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

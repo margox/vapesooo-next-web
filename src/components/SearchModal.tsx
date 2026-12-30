@@ -6,13 +6,22 @@ import { LocalizedLink } from '@/components/Link'
 import { useTranslation } from '@/hooks/useTranslation'
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
+interface ArticleResult {
+  slug: string
+  href: string
+  title: string
+  summary: string
+  date: string
+}
+
 interface SearchResults {
   brands: Array<{ name: string; slug: string; total: number }>
   products: Array<{ slug: string; title: string; brand: string; image?: string }>
-  news: Array<{ brand: string; slug: string; title: string; description: string }>
+  guides: ArticleResult[]
+  news: ArticleResult[]
 }
 
-const EMPTY_RESULTS: SearchResults = { brands: [], products: [], news: [] }
+const EMPTY_RESULTS: SearchResults = { brands: [], products: [], guides: [], news: [] }
 
 export default function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, locale } = useTranslation()
@@ -67,7 +76,12 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
         if (!response.ok) throw new Error('Search request failed')
         const data = (await response.json()) as SearchResults
         if (active) {
-          setResults(data)
+          setResults({
+            brands: data.brands || [],
+            products: data.products || [],
+            guides: data.guides || [],
+            news: data.news || [],
+          })
           setSearched(true)
         }
       } catch (error) {
@@ -89,7 +103,7 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
 
   if (!open) return null
 
-  const total = results.brands.length + results.products.length + results.news.length
+  const total = results.brands.length + results.products.length + results.guides.length + results.news.length
   const hasQuery = query.trim().length > 0
 
   return (
@@ -194,6 +208,26 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
             </div>
           )}
 
+          {results.guides.length > 0 && (
+            <div className="mb-2">
+              <div className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                {t('common.searchGuides')}
+              </div>
+              {results.guides.map((item) => (
+                <LocalizedLink
+                  key={item.slug}
+                  href={item.href}
+                  onClick={close}
+                  className="block rounded-lg px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700/60">
+                  <span className="block truncate text-sm font-medium text-gray-900 dark:text-white">{item.title}</span>
+                  {item.summary && (
+                    <span className="mt-0.5 block truncate text-xs text-gray-500 dark:text-gray-400">{item.summary}</span>
+                  )}
+                </LocalizedLink>
+              ))}
+            </div>
+          )}
+
           {results.news.length > 0 && (
             <div className="mb-2">
               <div className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
@@ -201,15 +235,14 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
               </div>
               {results.news.map((item) => (
                 <LocalizedLink
-                  key={`${item.brand}-${item.slug}`}
-                  href={`/news/${item.brand}/${item.slug}`}
+                  key={item.slug}
+                  href={item.href}
                   onClick={close}
                   className="block rounded-lg px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-700/60">
                   <span className="block truncate text-sm font-medium text-gray-900 dark:text-white">{item.title}</span>
-                  <span className="mt-0.5 block truncate text-xs text-gray-500 dark:text-gray-400">
-                    <span className="uppercase">{item.brand}</span>
-                    {item.description ? ` · ${item.description}` : ''}
-                  </span>
+                  {item.summary && (
+                    <span className="mt-0.5 block truncate text-xs text-gray-500 dark:text-gray-400">{item.summary}</span>
+                  )}
                 </LocalizedLink>
               ))}
             </div>
