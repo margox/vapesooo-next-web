@@ -30,6 +30,12 @@ seo/
 3. 自动 `git add` + commit + `git push origin HEAD:main` + POST 部署 webhook（触发 EdgeOne Pages 重建）；
 4. `reject` 会写 rejected 日志、brief 标记 skipped、删除新闻封面并提交（不触发部署）。
 
+## 依赖与部署说明
+
+- 管线脚本依赖 `sharp`（图片质检/转 WebP），独立安装在 `seo/package.json`（`npm install --prefix seo`），**不进入站点构建依赖**；本机 `seo/node_modules` 已安装。
+- 站点部署：提交并 push 到 GitHub `main` 后，POST 腾讯云 EdgeOne Pages webhook（`scripts/notify-deploy.mjs` 同款地址）触发重建；`approve` 会自动完成 commit + push + webhook。
+- 老新闻 URL 的 301 跳转写在 `src/middleware.ts`（EdgeOne Pages 不支持 next.config 的 redirects）：`/news/hifancy` → `/guides`、`/news/allbar` → `/news`、`/news/alibarbar` → `/news`，保留的 12 篇老文章 `/news/<brand>/<slug>` 301 到 `/guides/<slug>` 或 `/news/<slug>`；删掉的 35 篇老文章直接 404。
+
 ## 常用命令（本机 Node：`C:\Users\Administrator\.local\node-v20.18.0\node.exe`）
 
 ```powershell
