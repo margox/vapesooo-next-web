@@ -174,12 +174,12 @@ function internalLines(m, config) {
     out.push(`供应商表内未报价（仅中国仓，${m.moqDom || 5000} 只起订），需询价后补充成本与报价。`)
     return out.join('\n')
   }
+  const ladderText = (config.pricingRule?.tiers || []).map(([q, p]) => `≥${q} +€${fmt(p)}`).join(' / ')
   for (const ch of ['eu', 'dom']) {
     const tiers = m[ch]
     if (!tiers) continue
-    const t0 = tiers[0]
     const shipNote = config.shippingNotes?.[m.brand]?.[ch] || ''
-    out.push(`${ch === 'eu' ? '海外仓' : '中国仓'}（加价系数 ×${t0.markup}${shipNote ? '；' + shipNote : ''}）：`)
+    out.push(`${ch === 'eu' ? '海外仓' : '中国仓'}（阶梯利润：${ladderText}${shipNote ? '；' + shipNote : ''}）：`)
     for (const t of tiers) {
       const priceText = `${fmt(t.rawCost)} ${t.cur}` + (t.cur !== 'EUR' ? ` ≈ ${eur(t.supplierEur)}` : '')
       const costText = t.freight
@@ -187,7 +187,9 @@ function internalLines(m, config) {
         : t.cur !== 'EUR'
           ? `成本 ${eur(t.cost)}（拿货 ${priceText}）`
           : `成本 ${eur(t.cost)}`
-      out.push(`  ${tierLabel(t.min)}：${costText} → 报价 ${eur(t.quote)} ｜ 每件加价利润 +${eur(t.profit)}（${pct(t.margin)}）`)
+      const extra = Math.round((t.profit - t.tierProfit) * 100) / 100
+      const extraText = extra > 0.001 ? ` + 取整 €${fmt(extra)}` : ''
+      out.push(`  ${tierLabel(t.min)}：${costText} → 报价 ${eur(t.quote)} ｜ 每件加价利润 +${eur(t.profit)}（阶梯 €${fmt(t.tierProfit)}${extraText}；毛利率 ${pct(t.margin)}）`)
     }
   }
   if (m.notes.length) out.push('供应商备注：' + m.notes.join('；'))
@@ -206,7 +208,7 @@ export function buildHandbook({ snapshot, config, flavors, updatedAt, changelog 
 
   body.push(para('使用说明', { style: 'Heading2' }))
   const usage = [
-    '1. 第一部分为【客户话术】：按品牌分页，每个型号给出可直接复制发送的话术（数量档报价、是否包邮、中国仓说明、带序号 1、2、3… 的口味清单）。客户压价时，不低于【内部核算】里的成本 +€0.5/件 即可让利。',
+    '1. 第一部分为【客户话术】：按品牌分页，每个型号给出可直接复制发送的话术（数量档报价：≥20 / ≥50 / ≥100 / ≥300 / ≥500 按供应商起订量截取、是否包邮、中国仓说明、带序号 1、2、3… 的口味清单）。价格 = 成本（含运费估算）+ 阶梯利润：≥20 加 €1.2 / ≥50 加 €1.0 / ≥100 加 €0.8 / ≥300 加 €0.6 / ≥500 加 €0.5，向上取整到 €0.1。底价不低于成本 +€0.5/件。',
     '2. 每个型号话术块下方有一段橙色【内部核算·勿外发】：逐档列出拿货成本、运费估算、报价、每件加价利润（€）和毛利率（%）。给客户发消息时只复制标题到口味清单，不要复制内部核算段。',
     '3. 查看方式：双击仓库里的 pricing\\open-handbook.cmd（或运行 node pricing/scripts/vault.mjs open），脚本用本机私钥解密并打开本手册；私钥在 %USERPROFILE%\\.config\\vapesooo-pricing\\private.pem，请自行备份，不要提交到 git。',
     '4. 自动更新：GitHub Actions 每周一 09:00（北京时间）自动抓取供应商在线产品表，对比价格、仓库（国内发/海外仓）和备注；有变化时自动重新生成本手册并加密提交到仓库（无需本机开机）。也可在本地随时运行 node pricing/scripts/weekly-update.mjs 立即扫描并查看变更明细。',
@@ -254,12 +256,10 @@ export function buildHandbook({ snapshot, config, flavors, updatedAt, changelog 
   body.push(para('第二部分　利润核算表（内部资料，请勿发给客户）', { style: 'Heading1', pageBreakBefore: true }))
   body.push(
     para(
-      `核算口径：成本 = 供应商拿货价折欧元 + 运费估算（仅对供应商价不含运费的渠道，见下表）；汇率按 ${config.fxNote}；报价 = 成本 × 加价系数后向上取整（<€10 取到 €0.1，≥€10 取到 €0.5，每件至少赚 €0.5）；单件加价利润 = 报价 − 成本；毛利率 = 利润 ÷ 报价。`,
-      { after: 100, st: { sz: 18 } }
+      `核算口径：成本 = 供应商拿货价折欧元 + 运费估算（仅对供应商价不含运费的渠道，见下表）；汇率按 ${config.fxNote}；报价 = 成本 + 阶梯利润，再向上取整到 €0.1（取整多出的部分计入利润）。阶梯利润（每件，按订单数量档）：≥20 加 €1.2、≥50 加 €1.0、≥100 加 €0.8、≥300 加 €0.6、≥500 加 €0.5。每个数量档取供应商表内对应数量的拿货价：低于供应商起订量的档位不报（如 JNR 多数 50 起、VAPME 50 起、Uwin 部分 100 起、Fumot/Vozol 海外仓 50 起）；相邻档位取整后同价时只保留低档。单件加价利润 = 报价 − 成本；毛利率 = 利润 ÷ 报价。`,
+      { after: 160, st: { sz: 18 } }
     )
   )
-  const mkParts = Object.entries(config.markups).map(([b, v]) => `${b} 国内 ${v.dom ?? '—'} / 海外 ${v.eu ?? '—'}`)
-  body.push(para('加价系数：' + mkParts.join('；') + '。', { after: 100, st: { sz: 18, color: '595959' } }))
   const frParts = Object.entries(config.freight || {}).map(([b, v]) => `${b} 国内发 ${eur(v.dom)}/件（${v.note}）`)
   body.push(para('运费估算计入成本：' + (frParts.join('；') || '无') + '。', { after: 180, st: { sz: 18, color: '595959' } }))
 
@@ -281,11 +281,11 @@ export function buildHandbook({ snapshot, config, flavors, updatedAt, changelog 
   body.push(para('', { after: 160 }))
 
   body.push(para('二、逐型号逐档位利润明细', { style: 'Heading2' }))
-  const detHead = ['品牌', '型号', '渠道', '数量档', '供应商拿货价', '运费估算(€)', '成本(€)', '报价(€)', '加价利润(€)', '毛利率']
+  const detHead = ['品牌', '型号', '渠道', '数量档', '供应商拿货价', '运费估算(€)', '成本(€)', '报价(€)', '阶梯利润(€)', '加价利润(€)', '毛利率']
   const detRows = [detHead]
   for (const m of state.models) {
     if (m.quoteOnly || m.mode === 'none') {
-      detRows.push([m.brand, m.title, '中国仓', `≥${m.moqDom || 5000}`, '需询价', '—', '—', '询价', '—', '—'])
+      detRows.push([m.brand, m.title, '中国仓', `≥${m.moqDom || 5000}`, '需询价', '—', '—', '询价', '—', '—', '—'])
       continue
     }
     for (const ch of ['eu', 'dom']) {
@@ -300,13 +300,14 @@ export function buildHandbook({ snapshot, config, flavors, updatedAt, changelog 
           t.freight ? fmt(t.freight) : '0（含）',
           t.cost.toFixed(2),
           fmt(t.quote),
+          fmt(t.tierProfit),
           '+' + t.profit.toFixed(2),
           `${(t.margin * 100).toFixed(1)}%`,
         ])
       }
     }
   }
-  body.push(tableXml(detRows, [780, 1700, 640, 600, 950, 720, 640, 640, 780, 620], { sz: 14 }))
+  body.push(tableXml(detRows, [700, 1580, 580, 560, 900, 680, 620, 620, 700, 740, 620], { sz: 14 }))
   body.push(para('', { after: 160 }))
 
   body.push(para('三、运费与口径说明', { style: 'Heading2' }))

@@ -33,6 +33,7 @@ const TABS_DIR = opt('--tabs-dir')
 const OUT_DIR = opt('--out-dir') || VAULT_DIR
 const SIMULATE = opt('--simulate-change')
 const FORCE_CHANGE = flag('--force-change')
+const NOTE = opt('--note')
 
 const config = JSON.parse(fs.readFileSync(path.join(PRICING_DIR, 'config.json'), 'utf8'))
 const flavors = JSON.parse(fs.readFileSync(path.join(PRICING_DIR, 'flavors.json'), 'utf8'))
@@ -222,7 +223,12 @@ async function main() {
   if (oldBaseline?.revision) revision = Math.max(revision, oldBaseline.revision)
   if (changed) revision += 1
   const updatedAt = changed ? todayStr() : status.last_change_at || todayStr()
-  const changelog = changed ? (changes.length ? changes : [oldSnap ? '手动强制重新生成（未检测到数据差异）' : '初版：依据供应商 12/21 在线产品表生成，口味已编号，并加入逐档加价利润与运费核算']) : null
+  const changelog = changed
+    ? [
+        ...(changes.length ? changes : [oldSnap ? '手动重新生成（供应商成本未变，规则/配置更新）' : '初版：依据供应商在线产品表生成']),
+        ...(NOTE ? [NOTE] : []),
+      ]
+    : null
   const { buffer } = buildHandbook({ snapshot: canonical, config, flavors, updatedAt, changelog, revision })
   const handbookSha = sha256(buffer)
   fs.writeFileSync(path.join(OUT_DIR, 'handbook.enc'), seal(buffer, fs.readFileSync(PUBLIC_KEY_PATH, 'utf8')))

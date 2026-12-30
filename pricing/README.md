@@ -62,9 +62,9 @@ node pricing/scripts/vault.mjs keygen --force       # 重新生成密钥对（�
 
 离线调试：加 `--tabs-dir <目录>` 可读取 `sheet_online_<tab>.json`（`{rows:[...]}`）代替联网抓取；`--out-dir <目录>` 可把加密输出写到别处；`--simulate-change <slug>` 会在内存里给该型号第一档成本 +0.1 用于测试更新流程。
 
-## 改了加价系数 / 汇率 / 运费估算怎么办
+## 改了阶梯利润 / 汇率 / 运费估算怎么办
 
-编辑 `pricing/config.json`（`markups`、`fx`、`freight`、`shippingNotes`、`brandIntros`、`freeShippingEuMin`）后在本机运行一次 `node pricing/scripts/weekly-update.mjs --force-change`，会重新生成 handbook.enc（变更记录写明"手动强制重新生成"）与 state.hash，然后正常提交 `pricing/config.json` 和 `pricing/vault/` 即可。注意：只改 config 不改 state.hash 的话，CI 下次扫描会认为"无变化"。
+编辑 `pricing/config.json`（`pricingRule`、`fx`、`freight`、`shippingNotes`、`brandIntros`、`freeShippingEuMin`）后在本机运行一次 `node pricing/scripts/weekly-update.mjs --force-change --note "改了什么"`，会重新生成 handbook.enc（含变更记录）并同步 `public/pricing-vault/handbook.enc`，然后提交 `pricing/config.json`、`pricing/vault/`、`pricing/status.json`、`public/pricing-vault/handbook.enc` 并 POST 部署 webhook 即可。注意：只改 config 不改 state.hash 的话，CI 下次扫描会认为"无变化"。
 
 ## 新增 / 下架型号
 
@@ -73,7 +73,9 @@ node pricing/scripts/vault.mjs keygen --force       # 重新生成密钥对（�
 
 ## 当前口径摘要（详见手册第二部分）
 
-- 报价币种欧元；汇率 1 EUR = 1.16 USD = 8.2 RMB；`<€10` 向上取到 €0.1，`≥€10` 向上取到 €0.5，每件至少赚 €0.5；相邻档位取整后同价时只保留低档。
+- 报价币种欧元；汇率 1 EUR = 1.16 USD = 8.2 RMB。
+- 定价规则（`config.json → pricingRule`）：**成本（供应商拿货价折€ + 运费估算）+ 阶梯利润**，向上取整到 €0.1；阶梯利润：**≥20 pcs +€1.2、≥50 pcs +€1.0、≥100 pcs +€0.8、≥300 pcs +€0.6、≥500 pcs +€0.5**。每个数量档取供应商表内对应数量的拿货价；低于供应商起订量的档位不报（JNR 多数 50 起、VAPME 50 起、Uwin 部分 100 起、Fumot/Vozol 海外仓 50 起等）；相邻档位取整后同价时只保留低档。
+- 改阶梯利润：编辑 `config.json → pricingRule.tiers`（如 `[[20,1.2],[50,1.0],[100,0.8],[300,0.6],[500,0.5]]`），然后本机 `node pricing/scripts/weekly-update.mjs --force-change --note "说明"` 重新生成并提交。
 - 海外仓：Fumot / Vozol 10–49 只供应商另收补运费，只报 ≥50 只的包邮价；其余海外仓报价均为含运费到门。
 - 中国仓：VAPME（FOB 不含运费，+€1.00/件 运费估算）、FIHP（国内拿货价未含运费，+€0.80/件 运费估算）已计入成本；其余中国仓渠道供应商价含送合作货代/到门（非合作货代本地运费另计）。
 - 手册里每个型号话术块下方都有橙色【内部核算·勿外发】段：逐档列明成本、运费估算、报价、每件加价利润（€）与毛利率（%）；给客户复制话术时只复制标题到口味清单。
