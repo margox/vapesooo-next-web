@@ -4,10 +4,8 @@ import ProductCard from '@/components/ProductCard'
 import { products as productsData, productsMap } from '@/data/index'
 import ProductAskButton from '@/components/ProductAskButton'
 import ProductBuyNowButton from '@/components/ProductBuyNowButton'
-import JnrPriceCalculator from '@/components/JnrPriceCalculator'
 import ShippingInfoCard from '@/components/ShippingInfoCard'
 import { Locales, t } from '@/locales'
-import { JNR_PRODUCT_COSTS } from '@/lib/jnrPricing'
 import { createPageMetadata, createSeoDescription, getLocalizedUrl } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
@@ -87,7 +85,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const productDescription = createSeoDescription(
     localizedSeo?.description || product.raw_seo?.description || product.name
   )
-  const jnrProductCost = brandName === 'JNR' ? JNR_PRODUCT_COSTS[slug] : undefined
   const relatedProducts = productsData[brandName].products.filter((item) => item.slug !== slug).slice(0, 4)
   const productUrl = getLocalizedUrl(locale, `/products/${slug}`)
   const productJsonLd = {
@@ -198,17 +195,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             className="text-lg mb-6 text-gray-700 dark:text-gray-300"
             dangerouslySetInnerHTML={{ __html: product.excerpt[locale as Locales] }}
           />
-          {jnrProductCost ? (
-            <JnrPriceCalculator product={jnrProductCost} productTitle={product.title || product.name} />
-          ) : (
-            <>
-              <ShippingInfoCard />
-              <div className="mb-8 flex flex-wrap items-center gap-3">
-                <ProductAskButton productTitle={product.title || product.name} locale={locale as Locales} />
-                <ProductBuyNowButton productSlug={slug} locale={locale as Locales} />
-              </div>
-            </>
+          {(product.shippingNote?.[locale as Locales] || product.shippingNote?.[Locales.EN]) && (
+            <div
+              role="note"
+              className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+              {product.shippingNote?.[locale as Locales] || product.shippingNote?.[Locales.EN]}
+            </div>
           )}
+          <ShippingInfoCard />
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <ProductAskButton productTitle={product.title || product.name} locale={locale as Locales} />
+            <ProductBuyNowButton productSlug={slug} locale={locale as Locales} />
+          </div>
         </div>
       </div>
 

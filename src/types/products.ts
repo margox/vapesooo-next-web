@@ -34,6 +34,9 @@ export interface Product {
   content: {
     [key in Locales]: string
   }
+  shippingNote?: {
+    [key in Locales]: string
+  }
   raw_seo?: {
     description: string
     keywords: string

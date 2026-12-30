@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "cos:upload": "node scripts/upload-cos.mjs",
-    "jnr:import": "node scripts/import-jnr-products.mjs"
+    "jnr:import": "node scripts/import-jnr-products.mjs",
+    "deploy:notify": "node scripts/notify-deploy.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
