@@ -22,6 +22,7 @@ import {
   analyzeImage,
   briefPathForSlug,
   countH2,
+  coverFamilyKey,
   draftPath,
   extractFaq,
   extractLinks,
@@ -142,12 +143,21 @@ export async function runChecks(draft) {
       }
     }
   }
-  // cooldown ledger (applies to any cover path; news covers are unique per slug)
-  const usage = loadCoverUsage()
-  const cdMs = (spec.coverImageRules.cooldownDays || 7) * 86400000
-  const usedCover = usage[draft.cover_image]
-  if (usedCover && usedCover.slug !== slug && usedCover.usedAt && Date.now() - Date.parse(usedCover.usedAt) < cdMs) {
-    errors.push(`cover reused within ${spec.coverImageRules.cooldownDays} days (used by ${usedCover.slug})`)
+  // cover reuse gap: every article must have a cover; a cover (or an alternate shot of
+  // the same pool product) may only be reused after at least N published articles.
+  const minGap = Number.isFinite(spec.coverImageRules.minArticlesBetweenReuse) ? spec.coverImageRules.minArticlesBetweenReuse : 10
+  if (draft.cover_image) {
+    const coverKey = coverFamilyKey(draft.cover_image)
+    const published = [...existingPublished('news'), ...existingPublished('evergreen')]
+      .filter((a) => a && a.slug !== slug && a.coverImage)
+      .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0))
+    const prior = published.find((a) => coverFamilyKey(a.coverImage) === coverKey)
+    if (prior) {
+      const sinceCount = published.filter((a) => Date.parse(a.publishedAt || 0) > Date.parse(prior.publishedAt || 0)).length
+      if (sinceCount < minGap) {
+        errors.push(`cover reused too soon: ${sinceCount} article(s) since ${prior.slug} (${prior.coverImage}); need at least ${minGap} articles between reuses`)
+      }
+    }
   }
 
   // ---- similarity to published articles ----
@@ -462,9 +472,16 @@ async function cmdApprove(slug, flags) {
   const articleFile = path.join(ARTICLES_DIR, dir, `${draft.slug}.json`)
   writeJson(articleFile, published)
 
-  // cover usage ledger
+  // cover usage ledger (keyed by cover family so alternate shots share one history)
   const usage = loadCoverUsage()
-  usage[draft.cover_image] = { slug: draft.slug, usedAt: now }
+  const coverKey = coverFamilyKey(draft.cover_image)
+  const prevUsage = usage[coverKey] || usage[draft.cover_image] || {}
+  const coverHistory = Array.isArray(prevUsage.history)
+    ? prevUsage.history.slice()
+    : (prevUsage.slug ? [{ slug: prevUsage.slug, usedAt: prevUsage.usedAt }] : [])
+  coverHistory.push({ slug: draft.slug, usedAt: now })
+  usage[coverKey] = { slug: draft.slug, usedAt: now, cover: draft.cover_image, history: coverHistory }
+  if (coverKey !== draft.cover_image) delete usage[draft.cover_image]
   saveCoverUsage(usage)
 
   // brief → used

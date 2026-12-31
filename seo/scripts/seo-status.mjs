@@ -11,6 +11,7 @@ import {
   LOGS_DIR,
   NEWS_COVER_URL_PREFIX,
   REPO_ROOT,
+  coverFamilyKey,
   loadCoverPool,
   loadSpec,
   readJson,
@@ -64,12 +65,20 @@ const track = (type) => {
 }
 
 const pool = loadCoverPool()
-const cutoffMs = (spec.coverImageRules?.cooldownDays || 7) * 86400000
-const usage = readJson(path.join(REPO_ROOT, 'seo/cover-usage.json'), {}) || {}
-const availablePool = pool.map((c) => c.file).filter((file) => {
-  const u = usage[file]
-  return !u?.usedAt || Date.now() - Date.parse(u.usedAt) >= cutoffMs
-})
+const minGap = Number.isFinite(spec.coverImageRules?.minArticlesBetweenReuse) ? spec.coverImageRules.minArticlesBetweenReuse : 10
+const publishedWithCovers = [...publishedNews, ...publishedGuides]
+  .filter((a) => a && a.status === 'published' && a.coverImage)
+  .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0))
+const gapCutoff = publishedWithCovers.length > minGap
+  ? Date.parse(publishedWithCovers[minGap - 1].publishedAt || 0)
+  : -Infinity
+// treat articles published at the same timestamp as one batch so ties all count as recent
+const recentCoverFamilies = new Set(
+  publishedWithCovers.filter((a) => Date.parse(a.publishedAt || 0) >= gapCutoff).map((a) => coverFamilyKey(a.coverImage)),
+)
+const availablePool = pool.map((c) => c.file).filter((file) => !recentCoverFamilies.has(coverFamilyKey(file)))
+const allPublishedArticles = [...publishedNews, ...publishedGuides].filter((a) => a && a.status === 'published')
+const missingCovers = allPublishedArticles.filter((a) => !a.coverImage).map((a) => a.slug)
 
 const news = track('news')
 const guide = track('evergreen')
@@ -82,6 +91,7 @@ const out = {
   timezone: tz,
   news: { ...news, todayBriefs: todayBriefs.map((b) => ({ slug: b.slug, status: b.status, title: b.title })), queuedBriefs: queuedBriefs.map((b) => ({ slug: b.slug, brief_date: b.brief_date, title: b.title })) },
   guide: { ...guide, availableCovers: availablePool },
+  missingCovers,
   missing,
   pendingDrafts: drafts.map((d) => ({ slug: d.slug, type: d.type, status: d.status || 'pending', audit: logs.find((l) => l.slug === d.slug)?.result || 'unchecked' })),
 }

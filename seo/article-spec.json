@@ -79,7 +79,9 @@
     "sharpnessMin": 300,
     "meanMax": 195,
     "clipMaxPct": 8,
-    "cooldownDays": 7
+    "requireCover": true,
+    "minArticlesBetweenReuse": 10,
+    "noNearDuplicate": true
   },
   "qualityRubric": {
     "directAnswerWithinWords": 100,

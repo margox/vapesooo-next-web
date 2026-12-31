@@ -12,9 +12,11 @@ Rules: `seo/article-spec.json`; product facts come ONLY from `src/data/products.
 2. Pick today's topic:
    - Choose one topic from `seo/article-spec.json` → `fallbackTopics` (prefer topics not yet covered). Check existing titles in `src/data/articles/guides/*.json` and `seo/drafts/*.json` to avoid duplicates/similar topics.
    - Topic slug: natural kebab-case (e.g. `how-to-charge-vozol-star-40k`), no `auto-` prefix.
-3. Pick the cover:
-   - Use `guide.availableCovers` from the status output (covers from `seo/cover-pool.json` with no usage in the last 7 days). Choose one whose brand/product loosely fits the topic.
+3. Pick the cover (required — every article must have a cover):
+   - Use `guide.availableCovers` from the status output. That list already excludes cover families used in the last 10 published articles (`-1.webp` and `-2.webp` of the same product count as one family). Choose one whose brand/product loosely fits the topic.
+   - NEVER reuse a cover (or another angle of the same pool product) that appeared in any of the last 10 published articles; reuse is only allowed with at least 10 published articles in between.
    - `cover_image` = that `/images/seo/guides/pool/...webp` path; `image_credit` = `Vapesooo product photo`.
+   - If `guide.availableCovers` is empty, stop and report instead of reusing a recent cover.
 4. Product facts:
    - Pick 1–3 real, enabled products from `src/data/products.json` relevant to the topic (their slugs will be `related_products`). Use ONLY facts present in products.json (title, brand, puffs, battery, liquid, coil, nicotine, flavor count, category, shippingNote). Never invent specs, prices, stock, reviews, ratings or tests.
 5. Write the **English** guide in Markdown:

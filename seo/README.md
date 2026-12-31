@@ -11,7 +11,7 @@ seo/
   news-briefs/              # 新闻 brief（<date>-<slug>.json，status: queued|used|skipped）
   drafts/                   # 待审草稿（<slug>.json）；archive/ 已发布；rejected/ 已拒绝
   audit-logs/               # 每篇审计记录（result: pending|passed|rejected）
-  cover-usage.json          # 常青封面使用台账（7 天冷却）
+  cover-usage.json          # 封面使用台账（每篇必须有封面；封面及同产品不同角度图至少间隔 10 篇已发布文章才可复用）
   cover-pool.json           # 常青封面池（public/images/seo/guides/pool/*.webp）
   scripts/
     lib.mjs                 # 公共库（路径、markdown 统计、sharp 图片质检）
@@ -25,7 +25,7 @@ seo/
 ## 发布锁（fail-closed）
 
 `approve` 是唯一发布入口，执行时：
-1. 重新跑全部硬校验（8 语种齐全、字数、Key facts、FAQ、链接、来源白名单、封面质量与冷却、敏感/禁词等），有任何错误直接拒绝发布；
+1. 重新跑全部硬校验（8 语种齐全、字数、Key facts、FAQ、链接、来源白名单、封面质量与复用间隔（≥10 篇已发布文章）、敏感/禁词等），有任何错误直接拒绝发布；
 2. 写入 `src/data/articles/{news|guides}/<slug>.json`、更新 `seo/audit-logs/<slug>.json`（result=passed）、brief 标记 used、封面台账、草稿归档；
 3. 自动 `git add` + commit + `git push origin HEAD:main` + POST 部署 webhook（触发 EdgeOne Pages 重建）；
 4. `reject` 会写 rejected 日志、brief 标记 skipped、删除新闻封面并提交（不触发部署）。

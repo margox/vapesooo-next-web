@@ -253,6 +253,15 @@ export function publicFileFromUrl(urlPath) {
   return path.join(PUBLIC_DIR, String(urlPath || '').replace(/^\//, ''))
 }
 
+// Covers that are alternate shots of the same product (e.g. pool `<product>-1.webp`
+// and `<product>-2.webp`) count as the same cover family for reuse checks.
+export function coverFamilyKey(urlPath) {
+  const p = String(urlPath || '').trim()
+  if (!p) return ''
+  if (p.startsWith('/images/seo/guides/pool/')) return p.replace(/-\d+(\.[a-z0-9]+)$/i, '$1')
+  return p
+}
+
 export function loadCoverUsage() {
   return readJson(COVER_USAGE_PATH, {}) || {}
 }
