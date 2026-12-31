@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import Image from 'next/image'
 import { LocalizedLink } from '@/components/Link'
 import { getVisibleBrandNames, products as productsData, sortBrandsForDisplay } from '@/data/index'
@@ -35,7 +36,7 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
           return (
             <LocalizedLink
               key={brand}
-              href={`/products/brand/${brand.toLowerCase()}`}
+              href={`/products/brand/${brandToSlug(brand)}`}
               className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-lime-600 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
               {cover && (
                 <Image

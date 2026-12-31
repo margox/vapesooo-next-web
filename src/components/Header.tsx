@@ -1,5 +1,7 @@
 'use client'
 
+import { brandToSlug } from '@/lib/brand'
+
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -111,9 +113,9 @@ export default function Header({ brands }: HeaderProps) {
                   onMouseEnter={() => setActiveBrand(brand.name)}
                   onMouseLeave={() => setActiveBrand(null)}>
                   <LocalizedLink
-                    href={`/products/brand/${brand.name.toLowerCase()}`}
+                    href={`/products/brand/${brandToSlug(brand.name)}`}
                     className={`block px-6 py-4 text-sm text-slate-800 whitespace-nowrap uppercase font-medium hover:text-lime-600 ${
-                      currentBrand === brand.name.toLowerCase() ? 'text-lime-600' : ''
+                      currentBrand === brandToSlug(brand.name) ? 'text-lime-600' : ''
                     }`}>
                     {brand.name}
                   </LocalizedLink>
@@ -124,14 +126,14 @@ export default function Header({ brands }: HeaderProps) {
                       {/* "View all products" link if there are more than 6 products */}
                       {brand.total > 6 && (
                         <LocalizedLink
-                          href={`/products/brand/${brand.name.toLowerCase()}`}
+                          href={`/products/brand/${brandToSlug(brand.name)}`}
                           className="block px-6 py-4 text-sm text-lime-600 whitespace-nowrap uppercase font-medium hover:text-lime-700 bg-gray-50 border-b border-gray-100">
                           {t('common.viewAll')} ({brand.total})
                         </LocalizedLink>
                       )}
 
                       {brand.products.map((product) => {
-                        const isStagbar = brand.name.toLowerCase() === 'stagbar'
+                        const isStagbar = brandToSlug(brand.name) === 'stagbar'
                         return (
                         <a
                           key={product.slug}
@@ -308,9 +310,9 @@ export default function Header({ brands }: HeaderProps) {
               {brands.slice(0, 8).map((brand) => (
                 <LocalizedLink
                   key={brand.name}
-                  href={`/products/brand/${brand.name.toLowerCase()}`}
+                  href={`/products/brand/${brandToSlug(brand.name)}`}
                   className={`block px-10 py-3 text-base font-medium uppercase ${
-                    currentBrand === brand.name.toLowerCase() ? 'text-lime-600' : 'text-slate-800'
+                    currentBrand === brandToSlug(brand.name) ? 'text-lime-600' : 'text-slate-800'
                   } hover:text-lime-600 hover:bg-gray-100`}>
                   {brand.name}
                 </LocalizedLink>

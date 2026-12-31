@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import ImageSlider from '@/components/ImageSlider'
 import { LocalizedLink } from '@/components/Link'
 import ProductCard from '@/components/ProductCard'
@@ -36,7 +37,7 @@ function RelatedProducts({ products, locale, brandName }: { products: Product[];
           {t(locale as Locales, 'common.brandProducts', { brand: brandName })}
         </h2>
         <LocalizedLink
-          href={`/products/brand/${brandName.toLowerCase()}`}
+          href={`/products/brand/${brandToSlug(brandName)}`}
           className="text-sm font-medium text-lime-700 hover:text-lime-800">
           {t(locale as Locales, 'common.viewAllProducts')}
         </LocalizedLink>
@@ -113,7 +114,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         '@type': 'ListItem',
         position: 3,
         name: brandName,
-        item: getLocalizedUrl(locale, `/products/brand/${brandName.toLowerCase()}`),
+        item: getLocalizedUrl(locale, `/products/brand/${brandToSlug(brandName)}`),
       },
       { '@type': 'ListItem', position: 4, name: product.title || product.name, item: productUrl },
     ],
@@ -133,7 +134,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <nav className="mb-4 flex flex-wrap gap-2 text-sm text-gray-500">
             <LocalizedLink href="/">{t(locale as Locales, 'common.home')}</LocalizedLink>
             <span>/</span>
-            <LocalizedLink href={`/products/brand/${brandName.toLowerCase()}`}>{brandName}</LocalizedLink>
+            <LocalizedLink href={`/products/brand/${brandToSlug(brandName)}`}>{brandName}</LocalizedLink>
           </nav>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{product.title || product.name}</h1>
         </div>
@@ -185,7 +186,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </LocalizedLink>
             <span className="mx-2 text-gray-500 dark:text-gray-400">/</span>
             <LocalizedLink
-              href={`/products/brand/${brandName.toLowerCase()}`}
+              href={`/products/brand/${brandToSlug(brandName)}`}
               className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
               {t(locale as Locales, 'common.brandProducts', { brand: brandName })}
             </LocalizedLink>

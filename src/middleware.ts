@@ -83,6 +83,24 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(legacyUrl, 301)
   }
 
+  // Brand URLs use hyphenated slugs: old space/percent-encoded variants
+  // (e.g. /products/brand/al%20fakher, /products/brand/rock%20me) 301 to /products/brand/al-fakher etc.
+  const brandMatch = pathname.match(/^(?:\/[a-z]{2})?\/products\/brand\/([^/]+)\/?$/i)
+  if (brandMatch) {
+    let rawParam = brandMatch[1]
+    try {
+      rawParam = decodeURIComponent(rawParam)
+    } catch {
+      /* keep raw */
+    }
+    const slugified = rawParam.toLowerCase().trim().replace(/\s+/g, '-')
+    if (slugified && slugified !== brandMatch[1]) {
+      const brandUrl = request.nextUrl.clone()
+      brandUrl.pathname = pathname.replace(/\/products\/brand\/[^/]+\/?$/, `/products/brand/${slugified}`)
+      return NextResponse.redirect(brandUrl, 301)
+    }
+  }
+
   // Prefixed non-default locales are served as-is.
   const pathLocale = pathname.split('/')[1]
   if (locales.includes(pathLocale as Locales)) {

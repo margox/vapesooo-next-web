@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import { LocalizedLink } from '@/components/Link'
 import ProductCard from '@/components/ProductCard'
@@ -8,14 +9,14 @@ import { createPageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 export function generateStaticParams() {
-  return Object.keys(productsData).map((brand) => ({ brand: brand.toLowerCase() }))
+  return Object.keys(productsData).map((brand) => ({ brand: brandToSlug(brand) }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ brand: string; locale: string }> }) {
   const { brand: brandSlug, locale } = await params
   const brands = getVisibleBrandNames(locale)
 
-  const brandName = brands.find((brand) => brand.toLowerCase() === brandSlug.toLowerCase())
+  const brandName = brands.find((brand) => brandToSlug(brand) === brandSlug.toLowerCase())
 
   if (!brandName) {
     return {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
 
   return createPageMetadata({
     locale: locale as Locales,
-    path: `/products/brand/${brandSlug.toLowerCase()}`,
+    path: `/products/brand/${brandToSlug(brandName)}`,
     title,
     description,
     images: productsData[brandName].products.slice(0, 1).map((product) => product.images[0].url),
@@ -46,7 +47,7 @@ export default async function BrandProductsPage({
   const { brand: brandSlug, locale } = await params
   const { category, puffs } = await searchParams
   const brands = getVisibleBrandNames(locale)
-  const brandName = brands.find((brand) => brand.toLowerCase() === brandSlug.toLowerCase())
+  const brandName = brands.find((brand) => brandToSlug(brand) === brandSlug.toLowerCase())
 
   if (!brandName) {
     notFound()
@@ -105,7 +106,7 @@ export default async function BrandProductsPage({
       {categories && categories.length > 0 && (
         <ProductCategoryTabs
           activeCategory={activeCategory}
-          brandSlug={brandSlug.toLowerCase()}
+          brandSlug={brandToSlug(brandName)}
           categories={categories}
           locale={locale as Locales}
           puffs={puffs}

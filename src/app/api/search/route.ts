@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import { NextRequest, NextResponse } from 'next/server'
 import { getVisibleBrandNames, products as productsData, sortBrandsForDisplay } from '@/data/index'
 import { getArticles } from '@/data/articles'
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
     .slice(0, 8)
     .map((brand) => ({
       name: brand,
-      slug: brand.toLowerCase(),
+      slug: brandToSlug(brand),
       total: productsData[brand].products.length,
     }))
 

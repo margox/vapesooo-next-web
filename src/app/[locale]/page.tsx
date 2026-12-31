@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import { LocalizedLink } from '@/components/Link'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import ProductCard from '@/components/ProductCard'
@@ -96,7 +97,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{brand}</h2>
                 <LocalizedLink
-                  href={`/products/brand/${brand.toLowerCase()}`}
+                  href={`/products/brand/${brandToSlug(brand)}`}
                   className="group flex items-center gap-1 text-slate-600 hover:text-lime-600 dark:text-blue-400 dark:hover:text-blue-300">
                   {t(locale as Locales, 'common.viewAllProducts')}
                   <ArrowRightIcon className="w-4 h-4 group-hover:-rotate-45 transition-transform duration-300" />
@@ -123,7 +124,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {brands.map((brand) => (
                 <LocalizedLink
                   key={brand}
-                  href={`/products/brand/${brand.toLowerCase()}`}
+                  href={`/products/brand/${brandToSlug(brand)}`}
                   className="group flex min-h-16 items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-4 text-center text-sm font-semibold text-gray-800 transition-all hover:-translate-y-0.5 hover:border-lime-600 hover:text-lime-700 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-lime-500 dark:hover:text-lime-400">
                   <span>{brand}</span>
                   <ArrowRightIcon className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

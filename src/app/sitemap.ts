@@ -1,3 +1,4 @@
+import { brandToSlug } from '@/lib/brand'
 import type { MetadataRoute } from 'next'
 import { statSync } from 'fs'
 import { join } from 'path'
@@ -51,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const brandName of brandNames) {
     entries.push(
-      ...localizedEntries(`/products/brand/${brandName.toLowerCase()}`, 'weekly', 0.8, productsLastModified)
+      ...localizedEntries(`/products/brand/${brandToSlug(brandName)}`, 'weekly', 0.8, productsLastModified)
     )
   }
 
