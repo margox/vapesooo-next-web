@@ -1,11 +1,14 @@
 import { notFound } from 'next/navigation'
 import ArticlePage from '@/components/ArticlePage'
-import { getArticle, getArticleLocales, getArticles } from '@/data/articles'
+import { getArticle, getArticleLocales } from '@/data/articles'
 import { Locales } from '@/locales'
 import { createPageMetadata, SITE_URL } from '@/lib/seo'
 
+// Render on first request (cached) — keeps the production build fast.
+export const revalidate = 86400
+
 export function generateStaticParams() {
-  return getArticles('news').map((article) => ({ slug: article.slug }))
+  return []
 }
 
 export async function generateMetadata({

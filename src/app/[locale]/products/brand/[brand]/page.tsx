@@ -8,8 +8,12 @@ import { getVisibleBrandNames, products as productsData } from '@/data/index'
 import { createPageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
+// Render brand pages on first request (cached by the platform) instead of at build time,
+// to keep the EdgeOne build well under its timeout.
+export const revalidate = 86400
+
 export function generateStaticParams() {
-  return Object.keys(productsData).map((brand) => ({ brand: brandToSlug(brand) }))
+  return []
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ brand: string; locale: string }> }) {
