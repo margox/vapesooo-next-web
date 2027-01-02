@@ -22,6 +22,33 @@ const LEGACY_NEWS_SLUGS = new Set([
   'allbar-how-do-you-evaluate-elf-bar-ice-king-30000-puf-84946898',
 ])
 
+// Cleaned legacy overlong / hash-polluted product slugs → canonical short slugs (301 across all locales).
+const LEGACY_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
+  'airmez-fox-6in1-140000-puffs_cola-ice_56653257_f18e0b43_8a37a725_ad21d6ce_956deefe_2ae2c22b_e77d59f9_5cabe056_a1c3f7bf_e14d88d8':
+    'airmez-fox-6in1-140k',
+  'airmez-vape-fox-4in1-120000puffs-disposable-vape-flavor-mixed-e-cig-e-shisha-10-options-available':
+    'airmez-fox-4in1-120k',
+  'airmez-250000-puffs-berry-lemonade-e-cigarette-e-shisha-i-disposable-vape-with-20mg-nicotine-e-liquid-25k-suction-eu-warehouse-fast_669d13af_3e01e336':
+    'airmez-tornado-25k',
+  'Vape-EU-Zooy-Shisha-50000-Puffs-Disposable-Electronic-Cigarette-Dtl-Big-Cloud-Puff-pd587369158': 'zooy-shisha-50k',
+  'New-Product-Zooy-Vape-Max-Dual-Flavored-30000-Puffs-Disposable-Electronic-Cigarettes-pd533551068':
+    'zooy-vape-max-30k',
+  'European-warehouses-Portable-high-capacity-e-cigarettes-ZOOY-VAPE-SHIAHA-20000-PUFFS-pd549678768':
+    'zooy-shisha-20k-portable',
+  'Large-capacity-e-cigarettes-in-European-warehouses-ZOOY-VAPE-RAINBOW-BOX-16000puff-pd529678768':
+    'zooy-rainbow-box-16k',
+  'Direct-delivery-of-high-capacity-e-cigarettes-from-European-warehouses-ZOOY-VAPE-SHIAHA-20000-PUFFS-pd579679768':
+    'zooy-shisha-20k-direct',
+  'Multi-flavor-warehouse-direct-delivery-of-high-capacity-e-cigarettes-ZOOY-KING-15K-pd503679768': 'zooy-king-15k',
+  'Multi-flavor-warehouse-direct-delivery-of-high-capacity-e-cigarettes-ZOOY-TORNADO-16k-pd513679768':
+    'zooy-tornado-16k',
+  'Multi-flavor-warehouse-direct-delivery-of-high-capacity-e-cigarettes-ZOOY-VAPE-SHIAHA-20000-PUFFS-pd569679768':
+    'zooy-shisha-20k-multi-flavor',
+  'European-warehouses-Lightweight-portable-large-capacity-disposable-electronic-cigarette-zooy-ghosts-12000-pd559879768':
+    'zooy-ghosts-12k',
+  'Direct-delivery-of-disposable-e-cigarettes-from-European-warehouses-ZOOY-KETTLE-10K-pd501510868': 'zooy-kettle-10k',
+}
+
 const getLegacyRedirectPath = (pathname: string): string | null => {
   const segments = pathname.split('/').filter(Boolean)
   let localePrefix = ''
@@ -88,6 +115,19 @@ export function middleware(request: NextRequest) {
     const legacyUrl = request.nextUrl.clone()
     legacyUrl.pathname = legacyTarget
     return NextResponse.redirect(legacyUrl, 301)
+  }
+
+  // Legacy product slugs (cleaned hash/overlong URLs) → canonical short slugs (301).
+  const productMatch = pathname.match(/^(\/[a-z]{2})?\/products\/([^/]+)\/?$/)
+  if (productMatch) {
+    const localePrefix = productMatch[1] && locales.includes(productMatch[1].slice(1) as Locales) ? productMatch[1] : ''
+    const currentSlug = productMatch[2]
+    const nextSlug = LEGACY_PRODUCT_SLUG_REDIRECTS[currentSlug]
+    if (nextSlug) {
+      const productUrl = request.nextUrl.clone()
+      productUrl.pathname = `${localePrefix}/products/${nextSlug}`
+      return NextResponse.redirect(productUrl, 301)
+    }
   }
 
   // Brand URLs use hyphenated slugs: old space/percent-encoded variants
