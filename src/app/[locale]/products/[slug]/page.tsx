@@ -88,16 +88,26 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   )
   const relatedProducts = productsData[brandName].products.filter((item) => item.slug !== slug).slice(0, 4)
   const productUrl = getLocalizedUrl(locale, `/products/${slug}`)
-  const productJsonLd = {
+  const productJsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title || product.name,
+    sku: product.slug,
+    category: 'Disposable Vape',
     description: productDescription,
     image: product.images.map((image) => image.url),
     brand: { '@type': 'Brand', name: brandName },
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 21 },
     url: productUrl,
     inLanguage: locale,
     manufacturer: { '@type': 'Organization', name: brandName },
+    ...(product.puffs
+      ? {
+          additionalProperty: [
+            { '@type': 'PropertyValue', name: 'Puff Count', value: String(product.puffs) },
+          ],
+        }
+      : {}),
   }
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',

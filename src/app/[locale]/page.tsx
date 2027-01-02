@@ -25,22 +25,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     '@graph': [
       {
         '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: getLocalizedUrl(locale),
         inLanguage: locale,
+        publisher: { '@id': `${SITE_URL}/#organization` },
       },
       {
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
         legalName: 'Shenzhen Qingfang Technology Co., Ltd.',
+        description: t(locale as Locales, 'meta.description'),
         url: SITE_URL,
         logo: `${SITE_URL}/vapesooo.webp`,
         email: 'vapesooo.partner@gmail.com',
+        areaServed: 'Worldwide',
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: '+86-137-2871-6463',
           contactType: 'sales',
-          availableLanguage: locale,
+          availableLanguage: ['en', 'fr', 'es', 'de', 'it', 'pt', 'ru', 'pl'],
         },
       },
     ],

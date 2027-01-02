@@ -2,7 +2,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { Locales, locales } from '@/locales'
 
 const STATIC_PREFIXES = ['/_next/', '/api/', '/images/', '/.well-known/']
-const STATIC_PATHS = ['/favicon.ico', '/robots.txt', '/sitemap.xml']
+const STATIC_PATHS = ['/favicon.ico', '/robots.txt', '/sitemap.xml', '/llms.txt']
 
 // Legacy news URLs kept from the old /news/<brand>/<slug> structure (301 to the new sections).
 const LEGACY_GUIDE_SLUGS = new Set([
@@ -46,7 +46,14 @@ const getLegacyRedirectPath = (pathname: string): string | null => {
 
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host')?.split(':')[0].toLowerCase()
-  const forwardedProtocol = request.headers.get('x-forwarded-proto')
+  const forwardedProtocol = (
+    request.headers.get('x-forwarded-proto') ||
+    request.headers.get('x-forwarded-scheme') ||
+    request.nextUrl.protocol.replace(':', '')
+  )
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
   const isProductionHost = hostname === 'vapesooo.com' || hostname === 'www.vapesooo.com'
 
   if (isProductionHost && (hostname === 'www.vapesooo.com' || forwardedProtocol === 'http')) {

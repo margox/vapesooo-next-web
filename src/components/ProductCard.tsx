@@ -31,9 +31,9 @@ export default function ProductCard({ product, locale }: ProductCardProps) {
         />
       </div>
       <div className="p-4">
-        <h3 className="text-sm text-center font-semibold text-gray-900 dark:text-white">
+        <p className="text-sm text-center font-semibold text-gray-900 dark:text-white">
           {product.title || product.name}
-        </h3>
+        </p>
       </div>
     </div>
   )

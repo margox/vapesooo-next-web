@@ -5,7 +5,7 @@ import ProductCard from '@/components/ProductCard'
 import ProductCategoryTabs from '@/components/ProductCategoryTabs'
 import { t, Locales } from '@/locales'
 import { getVisibleBrandNames, products as productsData } from '@/data/index'
-import { createPageMetadata } from '@/lib/seo'
+import { createPageMetadata, getLocalizedUrl, SITE_NAME } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 
 export function generateStaticParams() {
@@ -14,6 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ brand: string; locale: string }> }) {
   const { brand: brandSlug, locale } = await params
+  const loc = locale as Locales
   const brands = getVisibleBrandNames(locale)
 
   const brandName = brands.find((brand) => brandToSlug(brand) === brandSlug.toLowerCase())
@@ -21,15 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   if (!brandName) {
     return {
       title: 'Brand Not Found',
-      description: 'The brand you&apos;re looking for doesn&apos;t exist.',
+      description: 'The brand you are looking for does not exist.',
+      robots: { index: false, follow: false },
     }
   }
 
-  const title = t(locale as Locales, 'common.brandProducts', { brand: brandName })
-  const description = `Explore ${brandName} vape products, specifications and product details on Vapesooo.`
+  const title = t(loc, 'common.brandProducts', { brand: brandName })
+  const description = `${title} — ${t(loc, 'meta.description')}`
 
   return createPageMetadata({
-    locale: locale as Locales,
+    locale: loc,
     path: `/products/brand/${brandToSlug(brandName)}`,
     title,
     description,
@@ -56,7 +58,7 @@ export default async function BrandProductsPage({
   const brandData = productsData[brandName]
   const categories = brandData.categories
   const activeCategory = categories?.some((item) => item.slug === category) ? category! : 'all'
-  let products = brandData.products
+  let products = [...brandData.products]
 
   if (activeCategory !== 'all') {
     products = products.filter((product) => product.category === activeCategory)
@@ -86,8 +88,34 @@ export default async function BrandProductsPage({
     products = products.sort((a, b) => (b.puffs || 0) - (a.puffs || 0))
   }
 
+  const loc = locale as Locales
+  const brandPath = `/products/brand/${brandToSlug(brandName)}`
+  const brandUrl = getLocalizedUrl(locale, brandPath)
+  const brandTitle = t(loc, 'common.brandProducts', { brand: brandName })
+  const brandJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: `${brandTitle} | ${SITE_NAME}`,
+        description: `${brandTitle} — ${t(loc, 'meta.description')}`,
+        url: brandUrl,
+        inLanguage: locale,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t(loc, 'common.home'), item: getLocalizedUrl(locale) },
+          { '@type': 'ListItem', position: 2, name: t(loc, 'common.products'), item: getLocalizedUrl(locale, '/products') },
+          { '@type': 'ListItem', position: 3, name: brandName, item: brandUrl },
+        ],
+      },
+    ],
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandJsonLd) }} />
       <div className="mb-8">
         <LocalizedLink
           href="/products"

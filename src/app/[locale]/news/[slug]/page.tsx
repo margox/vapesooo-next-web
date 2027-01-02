@@ -21,15 +21,30 @@ export async function generateMetadata({
   const content = article?.locales[locale as Locales]
   if (!article || !content) return { title: 'News Not Found', robots: { index: false, follow: false } }
 
-  return createPageMetadata({
+  const coverImageUrl = article.coverImage
+    ? article.coverImage.startsWith('http')
+      ? article.coverImage
+      : `${SITE_URL}${article.coverImage}`
+    : undefined
+
+  const metadata = createPageMetadata({
     locale: locale as Locales,
     path: `/news/${slug}`,
     title: content.title,
     description: content.summary,
     type: 'article',
-    images: article.coverImage ? [`${SITE_URL}${article.coverImage}`] : undefined,
+    images: coverImageUrl ? [coverImageUrl] : undefined,
     availableLocales: getArticleLocales(article),
   })
+
+  if (article.noindex) {
+    return {
+      ...metadata,
+      robots: { index: false, follow: true },
+    }
+  }
+
+  return metadata
 }
 
 export default async function NewsDetailPage({

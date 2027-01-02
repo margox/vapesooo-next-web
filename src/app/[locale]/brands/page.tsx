@@ -3,30 +3,53 @@ import Image from 'next/image'
 import { LocalizedLink } from '@/components/Link'
 import { getVisibleBrandNames, products as productsData, sortBrandsForDisplay } from '@/data/index'
 import { t, Locales } from '@/locales'
-import { createPageMetadata } from '@/lib/seo'
+import { createPageMetadata, getLocalizedUrl, SITE_NAME } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const title = t(locale as Locales, 'common.allBrands')
+  const loc = locale as Locales
+  const title = t(loc, 'common.allBrands')
 
   return createPageMetadata({
-    locale: locale as Locales,
+    locale: loc,
     path: '/brands',
     title,
-    description: `${title} - Vapesooo`,
+    description: `${title} — ${t(loc, 'meta.description')}`,
   })
 }
 
 export default async function BrandsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  const loc = locale as Locales
   const brands = getVisibleBrandNames(locale).sort(sortBrandsForDisplay)
-  const productsLabel = t(locale as Locales, 'common.products')
+  const productsLabel = t(loc, 'common.products')
+  const title = t(loc, 'common.allBrands')
+  const pageUrl = getLocalizedUrl(locale, '/brands')
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: `${title} | ${SITE_NAME}`,
+        description: `${title} — ${t(loc, 'meta.description')}`,
+        url: pageUrl,
+        inLanguage: locale,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t(loc, 'common.home'), item: getLocalizedUrl(locale) },
+          { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
+        ],
+      },
+    ],
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="mb-8 text-2xl font-bold text-gray-800 dark:text-white">
-        {t(locale as Locales, 'common.allBrands')}
-      </h1>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <h1 className="mb-8 text-2xl font-bold text-gray-800 dark:text-white">{title}</h1>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {brands.map((brand) => {
           const brandData = productsData[brand]

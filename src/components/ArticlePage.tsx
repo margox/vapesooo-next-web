@@ -14,7 +14,7 @@ import {
   getArticleContent,
   getReadingMinutes,
 } from '@/lib/articles'
-import { getLocalizedUrl, SITE_NAME } from '@/lib/seo'
+import { getLocalizedUrl, SITE_NAME, SITE_URL } from '@/lib/seo'
 import { Locales, t } from '@/locales'
 import type { Article } from '@/types/articles'
 
@@ -53,6 +53,12 @@ export default function ArticlePage({ article, locale }: ArticlePageProps) {
   const sectionUrl = getLocalizedUrl(locale, basePath)
   const sectionLabel = t(locale, isNews ? 'common.news' : 'common.guides')
 
+  const coverImageUrl = article.coverImage
+    ? article.coverImage.startsWith('http')
+      ? article.coverImage
+      : `${SITE_URL}${article.coverImage}`
+    : undefined
+
   const articleJsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': isNews ? 'NewsArticle' : 'Article',
@@ -63,7 +69,7 @@ export default function ArticlePage({ article, locale }: ArticlePageProps) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     datePublished: article.publishedAt,
     ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
-    ...(article.coverImage ? { image: [getLocalizedUrl(locale, '') + article.coverImage] } : {}),
+    ...(coverImageUrl ? { image: [coverImageUrl] } : {}),
     author: { '@type': 'Organization', name: article.author || 'Vapesooo Editorial', url: homeUrl },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: homeUrl },
     ...(article.category ? { articleSection: article.category } : {}),

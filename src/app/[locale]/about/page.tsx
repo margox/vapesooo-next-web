@@ -1,7 +1,7 @@
 import React from 'react'
 import { about } from '@/data'
-import { Locales } from '@/locales'
-import { createPageMetadata } from '@/lib/seo'
+import { Locales, t } from '@/locales'
+import { createPageMetadata, getLocalizedUrl, SITE_URL } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -16,10 +16,34 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  const loc = locale as Locales
   const data = about[locale] || about['en']
+  const pageUrl = getLocalizedUrl(locale, '/about')
+
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: data.qualityPromise.title,
+        description: data.qualityPromise.subtitle,
+        url: pageUrl,
+        inLanguage: locale,
+        mainEntity: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t(loc, 'common.home'), item: getLocalizedUrl(locale) },
+          { '@type': 'ListItem', position: 2, name: t(loc, 'common.about'), item: pageUrl },
+        ],
+      },
+    ],
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 bg-white text-gray-800">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       {/* Quality Promise Section */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">

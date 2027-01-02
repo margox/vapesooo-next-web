@@ -18,6 +18,7 @@ export interface Article {
   slug: string
   type: ArticleType
   status: 'published' | 'draft'
+  noindex?: boolean
   publishedAt: string
   updatedAt?: string
   author: string
