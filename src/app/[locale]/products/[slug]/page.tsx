@@ -8,7 +8,8 @@ import ProductBuyNowButton from '@/components/ProductBuyNowButton'
 import ShippingInfoCard from '@/components/ShippingInfoCard'
 import { Locales, t } from '@/locales'
 import { createPageMetadata, createSeoDescription, getLocalizedUrl } from '@/lib/seo'
-import { notFound } from 'next/navigation'
+import { getLocalizedPath } from '@/lib/localePath'
+import { notFound, permanentRedirect } from 'next/navigation'
 import Image from 'next/image'
 import type { Product } from '@/types/products'
 
@@ -26,6 +27,19 @@ export function generateStaticParams() {
 }
 
 const demoteEmbeddedH1 = (content: string) => content.replace(/<(\/?)h1(\s|>)/gi, '<$1h2$2')
+
+// Recover traffic from discontinued supplier catalog slugs (51 legacy slugs with GSC clicks/impressions)
+const getDiscontinuedProductRedirectPath = (slug: string): string | null => {
+  const s = slug.toLowerCase()
+  if (s.startsWith('jnr-shisha-')) return '/products/jnr-shisha-hookah-70k'
+  if (s.startsWith('jnr-lila-kiss')) return '/products/jnr-lila-kiss'
+  if (s.startsWith('jnr-falcon')) return '/products/jnr-falcon-x'
+  if (s.startsWith('jnr-mega-box')) return '/products/jnr-mega-box'
+  if (s.startsWith('jnr-')) return '/products/brand/jnr'
+  if (s.startsWith('vozol-vista-')) return '/products/vozol-vista-40000'
+  if (s.startsWith('vozol-')) return '/products/brand/vozol'
+  return null
+}
 
 function RelatedProducts({ products, locale, brandName }: { products: Product[]; locale: string; brandName: string }) {
   if (products.length === 0) return null
@@ -66,7 +80,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return createPageMetadata({
     locale: locale as Locales,
     path: `/products/${slug}`,
-    title: product.title || product.name,
+    title: localizedSeo?.title || product.title || product.name,
     description: createSeoDescription(localizedSeo?.description || product.raw_seo?.description || product.name),
     keywords: localizedSeo?.keywords || product.raw_seo?.keywords,
     images: product.images.slice(0, 4).map((image) => image.url),
@@ -78,6 +92,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const product = productsMap[slug]
 
   if (!product) {
+    const fallbackPath = getDiscontinuedProductRedirectPath(slug)
+    if (fallbackPath) {
+      permanentRedirect(getLocalizedPath(locale, fallbackPath))
+    }
     notFound()
   }
 
@@ -129,10 +147,30 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       { '@type': 'ListItem', position: 4, name: product.title || product.name, item: productUrl },
     ],
   }
+  const faqItems = product.faq?.[locale as Locales] || product.faq?.[Locales.EN] || []
+  const faqJsonLd =
+    faqItems.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqItems.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        }
+      : null
+
   const structuredDataScripts = (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      )}
     </>
   )
 
@@ -229,6 +267,23 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             dangerouslySetInnerHTML={{ __html: demoteEmbeddedH1(descriptionContent) }}
           />
         </div>
+      )}
+
+      {/* Product FAQ Section */}
+      {faqItems.length > 0 && (
+        <section className="mt-12 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+          <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+            {t(locale as Locales, 'common.faq') !== 'common.faq' ? t(locale as Locales, 'common.faq') : 'FAQ'}
+          </h2>
+          <dl className="divide-y divide-gray-200 dark:divide-gray-700">
+            {faqItems.map((item) => (
+              <div key={item.q} className="py-4 first:pt-0 last:pb-0">
+                <dt className="text-base font-semibold text-gray-900 dark:text-white">{item.q}</dt>
+                <dd className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       )}
 
       <RelatedProducts products={relatedProducts} locale={locale} brandName={brandName} />

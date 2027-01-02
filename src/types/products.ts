@@ -43,9 +43,16 @@ export interface Product {
   }
   seo?: {
     [key in Locales]: {
+      title?: string
       description: string
       keywords: string
     }
+  }
+  faq?: {
+    [key in Locales]?: {
+      q: string
+      a: string
+    }[]
   }
 }
 
