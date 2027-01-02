@@ -15,7 +15,8 @@
     "pricing:open": "node pricing/scripts/vault.mjs open",
     "seo:brief": "node seo/scripts/seo-news-brief.mjs",
     "seo:audit": "node seo/scripts/seo-article-audit.mjs",
-    "seo:status": "node seo/scripts/seo-status.mjs"
+    "seo:status": "node seo/scripts/seo-status.mjs",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
